@@ -462,16 +462,16 @@ const imageSets = {
 
     ],
     pulleySystemImages: [
-        'src/Projects/Academic Projects/Pulley for Gear Mechanism System/Screenshot 2025-07-30 054356.png',
-        'src/Projects/Academic Projects/Pulley for Gear Mechanism System/Screenshot 2025-07-30 054409.png'
+        'src/Projects/Academic Projects/Pulley for Gear Mechanism System/Screenshot 2025-07-30 054356.jpg',
+        'src/Projects/Academic Projects/Pulley for Gear Mechanism System/Screenshot 2025-07-30 054409.jpg'
     ],
     f1CarImages: [
-        'src/Projects/Academic Projects/F1 Car for Simulation Purposes/1.png',
-        'src/Projects/Academic Projects/F1 Car for Simulation Purposes/2.png',
-        'src/Projects/Academic Projects/F1 Car for Simulation Purposes/3.png',
-        'src/Projects/Academic Projects/F1 Car for Simulation Purposes/4.png',
-        'src/Projects/Academic Projects/F1 Car for Simulation Purposes/5.png',
-        'src/Projects/Academic Projects/F1 Car for Simulation Purposes/6.png',
+        'src/Projects/Academic Projects/F1 Car for Simulation Purposes/1.jpg',
+        'src/Projects/Academic Projects/F1 Car for Simulation Purposes/2.jpg',
+        'src/Projects/Academic Projects/F1 Car for Simulation Purposes/3.jpg',
+        'src/Projects/Academic Projects/F1 Car for Simulation Purposes/4.jpg',
+        'src/Projects/Academic Projects/F1 Car for Simulation Purposes/5.jpg',
+        'src/Projects/Academic Projects/F1 Car for Simulation Purposes/6.jpg',
         'src/Projects/Academic Projects/F1 Car for Simulation Purposes/7.png',
         'src/Projects/Academic Projects/F1 Car for Simulation Purposes/9.png',
         'src/Projects/Academic Projects/F1 Car for Simulation Purposes/10.png',
@@ -481,82 +481,82 @@ const imageSets = {
 
     ],
     inlineEngineImages: [
-        'src/Projects/Academic Projects/Inline Four Cylinder Engine Sample Design/1.png',
-        'src/Projects/Academic Projects/Inline Four Cylinder Engine Sample Design/2.png',
-        'src/Projects/Academic Projects/Inline Four Cylinder Engine Sample Design/3.png',
+        'src/Projects/Academic Projects/Inline Four Cylinder Engine Sample Design/1.jpg',
+        'src/Projects/Academic Projects/Inline Four Cylinder Engine Sample Design/2.jpg',
+        'src/Projects/Academic Projects/Inline Four Cylinder Engine Sample Design/3.jpg',
         'src/Projects/Academic Projects/Inline Four Cylinder Engine Sample Design/4.jpg',
 
 
     ],
     plasticBoatImages: [
-        'src/Projects/Academic Projects/Plastic Extractor Boat/1.png',
-        'src/Projects/Academic Projects/Plastic Extractor Boat/2.png',
-        'src/Projects/Academic Projects/Plastic Extractor Boat/3.png',
-        'src/Projects/Academic Projects/Plastic Extractor Boat/4.png',
-        'src/Projects/Academic Projects/Plastic Extractor Boat/5.png',
-        'src/Projects/Academic Projects/Plastic Extractor Boat/6.png',
+        'src/Projects/Academic Projects/Plastic Extractor Boat/1.jpg',
+        'src/Projects/Academic Projects/Plastic Extractor Boat/2.jpg',
+        'src/Projects/Academic Projects/Plastic Extractor Boat/3.jpg',
+        'src/Projects/Academic Projects/Plastic Extractor Boat/4.jpg',
+        'src/Projects/Academic Projects/Plastic Extractor Boat/5.jpg',
+        'src/Projects/Academic Projects/Plastic Extractor Boat/6.jpg',
         'src/Projects/Academic Projects/Plastic Extractor Boat/7.png',
-        'src/Projects/Academic Projects/Plastic Extractor Boat/8.png',
+        'src/Projects/Academic Projects/Plastic Extractor Boat/8.jpg',
         'src/Projects/Academic Projects/Plastic Extractor Boat/9.png',
         'src/Projects/Academic Projects/Plastic Extractor Boat/10.png',
         'src/Projects/Academic Projects/Plastic Extractor Boat/11.png',
-        'src/Projects/Academic Projects/Plastic Extractor Boat/12.png',
+        'src/Projects/Academic Projects/Plastic Extractor Boat/12.jpg',
         'src/Projects/Academic Projects/Plastic Extractor Boat/13.png',
         'src/Projects/Academic Projects/Plastic Extractor Boat/14.png',
     ],
     shockWheelImages: [
-        'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/1.png',
-        'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/2.png',
-        'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/3.png',
-        'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/4.png',
+        'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/1.jpg',
+        'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/2.jpg',
+        'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/3.jpg',
+        'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/4.jpg',
         'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/5.jpg',
         'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/6.jpg',
         'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/7.jpg',
         'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/8.jpg',
         'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/9.jpg',
-        'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/10.png',
+        'src/Projects/Academic Projects/Shock Spoke Wheel Mechanism/10.jpg',
     ],
     // Client Project Images
     sinhalaCakeCutterImages: [
-        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/2.png',
+        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/2.jpg',
         'src/Projects/Client Projects/Sinhala Letter Cake Cutter/3.png',
-        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/4.png',
-        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/5.png',
-        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/6.png',
-        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/7.png',
-        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/9.png',
-        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/10.png',
-        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/11.png',
+        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/4.jpg',
+        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/5.jpg',
+        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/6.jpg',
+        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/7.jpg',
+        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/9.jpg',
+        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/10.jpg',
+        'src/Projects/Client Projects/Sinhala Letter Cake Cutter/11.jpg',
     ],
     tableDecorationStandImages: [
-        'src/Projects/Client Projects/Table Decoration Stand/Screenshot 2025-07-30 052452.png',
+        'src/Projects/Client Projects/Table Decoration Stand/Screenshot 2025-07-30 052452.jpg',
         'src/Projects/Client Projects/Table Decoration Stand/Screenshot 2025-07-30 052510.png',
-        'src/Projects/Client Projects/Table Decoration Stand/Screenshot 2025-07-30 052528.png'
+        'src/Projects/Client Projects/Table Decoration Stand/Screenshot 2025-07-30 052528.jpg'
     ],
     tracRideEnclosureImages: [
         'src/Projects/Client Projects/TracRide Enclosure/Screenshot 2025-07-30 051820.png',
-        'src/Projects/Client Projects/TracRide Enclosure/Screenshot 2025-07-30 051833.png',
+        'src/Projects/Client Projects/TracRide Enclosure/Screenshot 2025-07-30 051833.jpg',
         'src/Projects/Client Projects/TracRide Enclosure/Screenshot 2025-07-30 052110.png'
     ],
     tunnelSuckingMechanismImages: [
         'src/Projects/Client Projects/Tunnel for Sucking Mechanism/Screenshot 2025-07-30 052826.png',
         'src/Projects/Client Projects/Tunnel for Sucking Mechanism/Screenshot 2025-07-30 052843.png',
-        'src/Projects/Client Projects/Tunnel for Sucking Mechanism/Screenshot 2025-07-30 052917.png',
+        'src/Projects/Client Projects/Tunnel for Sucking Mechanism/Screenshot 2025-07-30 052917.jpg',
         'src/Projects/Client Projects/Tunnel for Sucking Mechanism/Screenshot 2025-07-30 052925.png'
     ],
     // Final-year projects
     biomorphicChassisImages: [
-        'src/Projects/Academic Projects/FYRP/Image9.png',
-        'src/Projects/Academic Projects/FYRP/Image11.png',
-        'src/Projects/Academic Projects/FYRP/Image12.png',
-        'src/Projects/Academic Projects/FYRP/Image13.png',
-        'src/Projects/Academic Projects/FYRP/Image14.png',
-        'src/Projects/Academic Projects/FYRP/Image15.png',
-        'src/Projects/Academic Projects/FYRP/Image16.png',
-        'src/Projects/Academic Projects/FYRP/Image17.png'
+        'src/Projects/Academic Projects/FYRP/Image9.jpg',
+        'src/Projects/Academic Projects/FYRP/Image11.jpg',
+        'src/Projects/Academic Projects/FYRP/Image12.jpg',
+        'src/Projects/Academic Projects/FYRP/Image13.jpg',
+        'src/Projects/Academic Projects/FYRP/Image14.jpg',
+        'src/Projects/Academic Projects/FYRP/Image15.jpg',
+        'src/Projects/Academic Projects/FYRP/Image16.jpg',
+        'src/Projects/Academic Projects/FYRP/Image17.jpg'
     ],
     phoneSimImages: [
-        'src/Projects/Academic Projects/FYGP/Screenshot 2026-09-23 215031.png',
+        'src/Projects/Academic Projects/FYGP/Screenshot 2026-09-23 215031.jpg',
         'src/Projects/Academic Projects/FYGP/Screenshot 2026-09-23 230033.png',
         'src/Projects/Academic Projects/FYGP/Screenshot 2026-09-28 060808.png',
         'src/Projects/Academic Projects/FYGP/Screenshot 2026-09-28 060816.png',
@@ -567,24 +567,24 @@ const imageSets = {
         'src/Projects/Academic Projects/FYGP/Screenshot 2026-09-28 060954.png'
     ],
     airDuctImages: [
-        'src/Projects/Client Projects/Air Duct Design for Electric Tray Dryer/Screenshot 2026-08-22 214853.png',
+        'src/Projects/Client Projects/Air Duct Design for Electric Tray Dryer/Screenshot 2026-08-22 214853.jpg',
         'src/Projects/Client Projects/Air Duct Design for Electric Tray Dryer/Screenshot 2026-08-22 214901.png',
-        'src/Projects/Client Projects/Air Duct Design for Electric Tray Dryer/Screenshot 2026-08-22 214910.png',
+        'src/Projects/Client Projects/Air Duct Design for Electric Tray Dryer/Screenshot 2026-08-22 214910.jpg',
         'src/Projects/Client Projects/Air Duct Design for Electric Tray Dryer/Screenshot 2026-08-22 214916.png',
-        'src/Projects/Client Projects/Air Duct Design for Electric Tray Dryer/Screenshot 2026-08-22 214923.png'
+        'src/Projects/Client Projects/Air Duct Design for Electric Tray Dryer/Screenshot 2026-08-22 214923.jpg'
     ],
     enclosureImages: [
         'src/Projects/Client Projects/Enclosure Design for IoT Indoor Air Quality Monitoring System/Screenshot 2026-08-24 203939.png',
-        'src/Projects/Client Projects/Enclosure Design for IoT Indoor Air Quality Monitoring System/Screenshot 2026-08-24 203946.png',
-        'src/Projects/Client Projects/Enclosure Design for IoT Indoor Air Quality Monitoring System/Screenshot 2026-08-24 203953.png',
+        'src/Projects/Client Projects/Enclosure Design for IoT Indoor Air Quality Monitoring System/Screenshot 2026-08-24 203946.jpg',
+        'src/Projects/Client Projects/Enclosure Design for IoT Indoor Air Quality Monitoring System/Screenshot 2026-08-24 203953.jpg',
         'src/Projects/Client Projects/Enclosure Design for IoT Indoor Air Quality Monitoring System/Screenshot 2026-08-24 204023.png',
         'src/Projects/Client Projects/Enclosure Design for IoT Indoor Air Quality Monitoring System/Screenshot 2026-08-24 204032.png',
-        'src/Projects/Client Projects/Enclosure Design for IoT Indoor Air Quality Monitoring System/Screenshot 2026-08-24 204042.png'
+        'src/Projects/Client Projects/Enclosure Design for IoT Indoor Air Quality Monitoring System/Screenshot 2026-08-24 204042.jpg'
     ],
     thermalCollectorImages: [
         'src/Projects/Client Projects/Thermal Collector/Screenshot 2025-07-30 054802.png',
-        'src/Projects/Client Projects/Thermal Collector/Screenshot 2025-07-30 054818.png',
-        'src/Projects/Client Projects/Thermal Collector/Screenshot 2025-07-30 054823.png',
+        'src/Projects/Client Projects/Thermal Collector/Screenshot 2025-07-30 054818.jpg',
+        'src/Projects/Client Projects/Thermal Collector/Screenshot 2025-07-30 054823.jpg',
         'src/Projects/Client Projects/Thermal Collector/1.jpg',
         'src/Projects/Client Projects/Thermal Collector/2.jpg'
         

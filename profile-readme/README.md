@@ -76,7 +76,7 @@
 
 <p><b>Automotive Engineering Trainee – Internship</b> · Jul 2025 – Jan 2026<br />Diesel &amp; Motor Engineering PLC, Colombo<br />Gaining hands-on experience in vehicle diagnostics, engine systems and maintenance procedures at a leading automotive service provider.</p>
 
-<p><b>Engineering Undergraduate Representative</b> · Oct 2022 – Oct 2026<br />CINEC Campus, Malabe<br />Act as liaison between students and faculty, addressing academic concerns, organising batch events and ensuring a positive learning environment.</p>
+<p><b>Engineering Undergraduate Student Representative</b> · Oct 2022 – Oct 2026<br />CINEC Campus, Malabe<br />Act as liaison between students and faculty, addressing academic concerns, organising batch events and ensuring a positive learning environment.</p>
 
 <p><b>Assistant Club Service Director</b> · Jun 2023 – May 2024<br />Rotaract Club of CINEC Campus, Malabe<br />Led service initiatives and supported club operations, helping the club win recognition and awards during the year. Focused on fellowship, engagement, and impact.</p>
 

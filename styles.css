@@ -1604,6 +1604,14 @@ body.loading .hero * {
     border: 1px solid rgba(82, 137, 173, 0.18);
 }
 
+/* Wide or transparent logos: show the whole logo inside the circle instead of cropping it */
+.resume-logo-contain {
+    object-fit: contain;
+    padding: 6px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
 .resume-org {
     display: block;
     color: var(--accent-1);
