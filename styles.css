@@ -6,6 +6,7 @@
     --accent-2: #ACBCBF;
     --highlight: #ACBCBF;
     --muted: #698696;
+    --muted-on-card: #728F9F; /* 4.5:1 or better on project cards */
     --card-bg: rgba(36, 60, 76, 0.5);
     --shadow: rgba(0, 0, 0, 0.5);
 
@@ -13,6 +14,33 @@
     --shell-max: 1200px;                            /* the one content width, shared by every section */
     --shell-gutter: clamp(1rem, 4vw, 2rem);         /* page gutter, shared by nav and content */
     --nav-h: calc(1.7rem + clamp(1.5rem, 4vw, 2rem)); /* exact height of the fixed navbar */
+    /* Literal colours and fonts used below */
+    --white-a4: rgba(255, 255, 255, 0.04);
+    --black-a95: rgba(0, 0, 0, 0.95);
+    --accent-a10: rgba(82, 137, 173, 0.10);
+    --accent-a30: rgba(82, 137, 173, 0.3);
+    --c-698696: #698696;
+    --accent-a50: rgba(82, 137, 173, 0.5);
+    --silver-a20: rgba(172, 188, 191, 0.2);
+    --accent-a80: rgba(82, 137, 173, 0.8);
+    --silver-a40: rgba(172, 188, 191, 0.4);
+    --accent-a18: rgba(82, 137, 173, 0.18);
+    --black-a80: rgba(0, 0, 0, 0.8);
+    --black-a50: rgba(0, 0, 0, 0.5);
+    --black-a30: rgba(0, 0, 0, 0.3);
+    --black-a90: rgba(0, 0, 0, 0.9);
+    --c-243c4c: #243C4C;
+    --c-fff: #fff;
+    --black-a60: rgba(0, 0, 0, 0.6);
+    --c-20232e: #20232e;
+    --c-545b78: #545b78;
+    --c-121212: #121212;
+    --c-303030: #303030;
+    --c-212121: #212121;
+    --c-1c1c1c: #1c1c1c;
+    --c-262626: #262626;
+    --font-body: 'SKODA Next', Arial, sans-serif;
+    --font-quote: 'Playfair Display', Georgia, serif;
 }
 
 /* Reset and Base Styles */
@@ -26,18 +54,19 @@ html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    overflow-x: clip;
 }
 
 body {
-    font-family: 'SKODA Next', Arial, sans-serif;
+    font-family: var(--font-body);
     font-size: 1.0625rem;
-    background-color: #000000;
-    background-image: linear-gradient(32deg, rgba(255, 255, 255, 0.04) 30px, transparent);
+    background-color: var(--primary-bg);
+    background-image: linear-gradient(32deg, var(--white-a4) 30px, transparent);
     background-size: 60px 60px;
     background-position: -5px -5px;
     color: var(--primary-text);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 /* Page shell: <main> is the container - it sets the one width every section shares */
@@ -84,11 +113,11 @@ svg {
     position: fixed;
     top: 0;
     width: 100%;
-    background: rgba(0, 0, 0, 0.95);
+    background: var(--black-a95);
     backdrop-filter: blur(10px);
     z-index: 1000;
     padding: 0;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease;
 }
 
 .nav-container {
@@ -104,35 +133,8 @@ svg {
     gap: 1rem;
 }
 
-.nav-logo {
-    font-size: clamp(1rem, 2.5vw, 1.5rem);
-    font-weight: bold;
-    color: var(--highlight);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: clamp(150px, 25vw, 300px);
-    min-width: 120px;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    height: 100%;
-}
 
-.nav-logo span {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--highlight);
-}
 
-.nav-logo img {
-    height: 48px;
-    width: auto;
-    display: block;
-    object-fit: contain;
-    padding: 4px 0;
-    image-rendering: auto;
-}
 
 .nav-menu {
     display: flex;
@@ -175,6 +177,9 @@ svg {
     display: none;
     flex-direction: column;
     cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
 }
 
 .bar {
@@ -204,7 +209,8 @@ svg {
 
 /* Hero Section */
 .hero {
-    min-height: 100vh;
+    min-height: 100vh; /* fallback for browsers without svh */
+    min-height: 100svh;
     display: flex;
     align-items: center;
     position: relative;
@@ -212,12 +218,6 @@ svg {
     /* Symmetric padding keeps the content centred exactly as before while clearing
        the fixed navbar, and lets the hero grow instead of clipping on short screens */
     padding: calc(var(--nav-h) + 1rem) 0;
-}
-
-@supports (min-height: 100svh) {
-    .hero {
-        min-height: 100svh;
-    }
 }
 
 @keyframes rotateCogwheel {
@@ -312,7 +312,7 @@ svg {
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -370,19 +370,7 @@ svg {
     background: transparent;
 }
 
-.profile-photo {
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid var(--accent-1);
-    box-shadow: 0 20px 40px var(--shadow);
-    transition: transform 0.3s ease;
-}
 
-.profile-photo:hover {
-    transform: scale(1.05);
-}
 
 /* Projects Section */
 .projects {
@@ -406,7 +394,7 @@ svg {
     border: 2px solid var(--accent-1);
     border-radius: 25px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
     font-weight: 500;
 }
 
@@ -454,7 +442,7 @@ svg {
     border-radius: 15px;
     overflow: hidden;
     transition: transform 400ms ease, filter 400ms ease, box-shadow 400ms ease;
-    border: 1px solid rgba(82, 137, 173, 0.1);
+    border: 1px solid var(--accent-a10);
     opacity: 0;
     transform: translateY(30px);
     display: flex;
@@ -471,16 +459,12 @@ svg {
     animation-delay: var(--delay, 0s);
 }
 
-/* Hover interaction (Uiverse.io by kamehame-ha): hovered card grows, the others shrink */
+/* Hover interaction (adapted from Uiverse.io by kamehame-ha): the hovered card grows */
 @media (hover: hover) {
     .projects-grid .project-card.show:hover {
         transform: scale(1.1);
         box-shadow: 0 20px 40px var(--shadow);
         z-index: 5;
-    }
-
-    .projects-grid:hover > .project-card.show:not(:hover) {
-        transform: scale(0.9);
     }
 }
 
@@ -544,11 +528,6 @@ svg {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
-}
-
-.project-card:hover .project-image img {
-    transform: scale(1.1);
 }
 
 .project-content {
@@ -576,7 +555,7 @@ svg {
 }
 
 .project-content p {
-    color: var(--muted);
+    color: var(--muted-on-card);
     margin-bottom: 1rem;
     flex: 1 1 0;
     min-height: 0;
@@ -642,7 +621,7 @@ svg {
     background: var(--primary-bg);
     padding: 2rem 0;
     text-align: center;
-    border-top: 2px solid rgba(82, 137, 173, 0.3);
+    border-top: 2px solid var(--accent-a30);
     position: relative;
 }
 
@@ -672,7 +651,8 @@ svg {
     color: var(--primary-bg);
     cursor: pointer;
     opacity: 0;
-    transition: all 0.3s ease;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
     z-index: 1000;
     display: flex;
     align-items: center;
@@ -680,12 +660,13 @@ svg {
 }
 
 .back-to-top.show {
+    visibility: visible;
     opacity: 1;
     transform: translateY(0);
 }
 
 .back-to-top:hover {
-    background: #698696;
+    background: var(--c-698696);
     transform: translateY(-3px) scale(1.1);
 }
 
@@ -741,19 +722,19 @@ svg {
 
 @keyframes glowPulse {
     0%, 100% {
-        box-shadow: 0 0 20px rgba(82, 137, 173, 0.5), 0 0 40px rgba(172, 188, 191, 0.2);
+        box-shadow: 0 0 20px var(--accent-a50), 0 0 40px var(--silver-a20);
     }
     50% {
-        box-shadow: 0 0 30px rgba(82, 137, 173, 0.8), 0 0 60px rgba(172, 188, 191, 0.4);
+        box-shadow: 0 0 30px var(--accent-a80), 0 0 60px var(--silver-a40);
     }
 }
 
 @keyframes accentGlow {
     0%, 100% {
-        text-shadow: 0 0 10px rgba(82, 137, 173, 0.5);
+        text-shadow: 0 0 10px var(--accent-a50);
     }
     50% {
-        text-shadow: 0 0 20px rgba(82, 137, 173, 0.8);
+        text-shadow: 0 0 20px var(--accent-a80);
     }
 }
 
@@ -769,10 +750,6 @@ svg {
         grid-column: span 1;
     }
 
-    .nav-logo {
-        font-size: clamp(1.1rem, 2.2vw, 1.3rem);
-        max-width: clamp(180px, 22vw, 250px);
-    }
 
 }
 
@@ -801,13 +778,15 @@ svg {
         flex-direction: column;
         align-items: stretch;
         gap: 0.5rem;
-        background-color: rgba(0, 0, 0, 0.95);
+        background-color: var(--black-a95);
         width: 100%;
         max-height: calc(100vh - var(--nav-h));
         overflow-y: auto;
         overscroll-behavior: contain;
         text-align: center;
-        transition: left 0.3s ease;
+        transition: left 0.3s ease, visibility 0.3s;
+        /* a closed menu must not be reachable with Tab */
+        visibility: hidden;
         padding: 1rem 0 1.25rem;
     }
 
@@ -824,10 +803,11 @@ svg {
 
     .nav-menu.active {
         left: 0;
+        visibility: visible;
     }
 
     .hero-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 2rem;
         text-align: center;
     }
@@ -858,16 +838,7 @@ svg {
         --cols: 1;
     }
 
-    .nav-logo {
-        font-size: clamp(0.9rem, 2vw, 1.2rem);
-        max-width: clamp(140px, 20vw, 200px);
-        min-width: 100px;
-    }
 
-    .nav-logo img {
-        height: 38px;
-        padding: 2px 0;
-    }
 }
 
 @media (max-width: 480px) {
@@ -883,10 +854,6 @@ svg {
         font-size: 2rem;
     }
 
-    .profile-photo {
-        width: 200px;
-        height: 200px;
-    }
 
     .project-filters {
         justify-content: center;
@@ -897,16 +864,7 @@ svg {
         font-size: 1rem;
     }
 
-    .nav-logo {
-        font-size: clamp(0.8rem, 1.8vw, 1rem);
-        max-width: clamp(100px, 18vw, 150px);
-        min-width: 180px;
-    }
 
-    .nav-logo img {
-        height: 30px;
-        padding: 1px 0;
-    }
 }
 
 .skill-block-img {
@@ -918,33 +876,14 @@ svg {
     margin: 50px auto;
 }
 
-@media (max-width: 360px) {
-    .nav-logo {
-        font-size: clamp(0.7rem, 1.5vw, 0.9rem);
-        max-width: clamp(80px, 15vw, 120px);
-        min-width: 60px;
-    }
-}
 
-@media (min-width: 1200px) {
-    .nav-logo {
-        font-size: clamp(1.4rem, 2.8vw, 1.6rem);
-        max-width: clamp(280px, 28vw, 350px);
-    }
-}
 
-@media (min-width: 1600px) {
-    .nav-logo {
-        font-size: clamp(1.5rem, 3vw, 1.8rem);
-        max-width: clamp(320px, 30vw, 400px);
-    }
-}
 
 /* Utility Classes */
 .fade-in {
     opacity: 0;
     transform: translateY(30px);
-    transition: all 0.6s ease;
+    transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .fade-in.show {
@@ -955,7 +894,7 @@ svg {
 .slide-in-left {
     opacity: 0;
     transform: translateX(-50px);
-    transition: all 0.6s ease;
+    transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .slide-in-left.show {
@@ -966,7 +905,7 @@ svg {
 .slide-in-right {
     opacity: 0;
     transform: translateX(50px);
-    transition: all 0.6s ease;
+    transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .slide-in-right.show {
@@ -988,7 +927,7 @@ svg {
     margin: 0 0.5rem;
     cursor: pointer;
     transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
-    box-shadow: 0 2px 8px 0 rgba(82, 137, 173, 0.10);
+    box-shadow: 0 2px 8px 0 var(--accent-a10);
 }
 
 .pagination-arrow:hover:not(:disabled) {
@@ -1016,6 +955,7 @@ svg {
 }
 
 .pagination-dot {
+    padding: 0;
     width: 14px;
     height: 14px;
     border-radius: 50%;
@@ -1023,14 +963,14 @@ svg {
     border: 2px solid var(--accent-1);
     transition: background 0.3s, transform 0.2s, border-color 0.3s;
     cursor: pointer;
-    box-shadow: 0 2px 8px 0 rgba(82, 137, 173, 0.10);
+    box-shadow: 0 2px 8px 0 var(--accent-a10);
 }
 
 .pagination-dot.active {
     background: var(--accent-1);
     border-color: var(--highlight);
     transform: scale(1.18);
-    box-shadow: 0 4px 16px 0 rgba(82, 137, 173, 0.18);
+    box-shadow: 0 4px 16px 0 var(--accent-a18);
 }
 
 .pagination-dot:hover {
@@ -1049,7 +989,7 @@ svg {
     height: 100%;
     padding: var(--modal-pad);
     overflow-y: auto;
-    background: rgba(0, 0, 0, 0.8);
+    background: var(--black-a80);
     backdrop-filter: blur(10px);
     z-index: 2000;
     display: none;
@@ -1076,7 +1016,7 @@ svg {
     position: relative;
     transform: translateY(-50px);
     transition: transform 0.3s ease;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 20px 40px var(--black-a50);
 }
 
 .modal-overlay.show .modal-content {
@@ -1113,7 +1053,7 @@ svg {
     cursor: pointer;
     padding: 0.5rem;
     border-radius: 50%;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
     width: 40px;
     height: 40px;
     display: flex;
@@ -1159,7 +1099,7 @@ svg {
 .project-image {
     border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 5px 15px var(--black-a30);
     transition: transform 0.3s ease;
 }
 
@@ -1190,7 +1130,7 @@ svg {
 
 .skill-category:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 20px var(--black-a30);
 }
 
 .skill-category h4 {
@@ -1231,7 +1171,7 @@ svg {
     justify-content: space-between;
     margin-bottom: 1rem;
     padding-bottom: 0.5rem;
-    border-bottom: 1px solid rgba(82, 137, 173, 0.3);
+    border-bottom: 1px solid var(--accent-a30);
 }
 
 .detail-item:last-child {
@@ -1284,7 +1224,7 @@ svg {
     }
 
     .project-images {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
             .skills-section {
@@ -1299,7 +1239,7 @@ svg {
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0, 0, 0, 0.9);
+        background: var(--black-a90);
         backdrop-filter: blur(10px);
         z-index: 3000;
         display: none;
@@ -1329,7 +1269,7 @@ svg {
         max-height: min(80vh, 100svh - 10rem);
         object-fit: contain;
         border-radius: 10px;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        box-shadow: 0 20px 40px var(--black-a50);
     }
 
     .image-viewer-close {
@@ -1347,7 +1287,7 @@ svg {
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.3s ease;
+        transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
     }
 
     .image-viewer-close:hover {
@@ -1375,7 +1315,7 @@ svg {
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.3s ease;
+        transition: background-color 0.3s ease, transform 0.3s ease;
     }
 
     .viewer-btn:hover {
@@ -1423,7 +1363,7 @@ svg {
         justify-content: space-between;
         align-items: center;
         margin-bottom: 10px;
-        font-family: 'SKODA Next', Arial, sans-serif;
+        font-family: var(--font-body);
       }
 
       .skill-name {
@@ -1439,11 +1379,11 @@ svg {
         width: 12px;
         height: 12px;
         border-radius: 50%;
-        background-color: #243C4C;
+        background-color: var(--c-243c4c);
       }
 
       .dot.filled {
-        background-color: #F4FCFB; /* blue filled dots */
+        background-color: var(--primary-text); /* blue filled dots */
       }
 
 @keyframes cardSlideIn {
@@ -1475,7 +1415,7 @@ body.loading .hero * {
     position: fixed;
     inset: 0;
     z-index: 99999;
-    background: #000000;
+    background: var(--primary-bg);
     transition: opacity 0.5s ease, visibility 0.5s ease;
 }
 
@@ -1497,7 +1437,7 @@ body.loading .hero * {
 }
 
 .loader .square {
-    background: #ACBCBF;
+    background: var(--accent-2);
     width: 10px;
     height: 10px;
     position: absolute;
@@ -1527,9 +1467,9 @@ body.loading .hero * {
     background: var(--resume-card-bg);
     -webkit-backdrop-filter: blur(var(--resume-card-blur));
     backdrop-filter: blur(var(--resume-card-blur));
-    border: 1px solid rgba(82, 137, 173, 0.18);
+    border: 1px solid var(--accent-a18);
     border-radius: 20px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 20px 40px var(--black-a50);
     padding: clamp(1.25rem, 5vw, 2.5rem);
     margin-bottom: 2.5rem;
 }
@@ -1601,14 +1541,14 @@ body.loading .hero * {
     flex: 0 0 var(--logo-size);
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid rgba(82, 137, 173, 0.18);
+    border: 1px solid var(--accent-a18);
 }
 
 /* Wide or transparent logos: show the whole logo inside the circle instead of cropping it */
 .resume-logo-contain {
     object-fit: contain;
     padding: 6px;
-    background: #fff;
+    background: var(--c-fff);
     box-sizing: border-box;
 }
 
@@ -1750,12 +1690,36 @@ body.loading .hero * {
 }
 
 .aboutme-subtitle {
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: -1.5rem auto 3rem;
     color: var(--accent-1);
-    font-size: 1.25rem;
-    line-height: 1.7;
-    max-width: 820px;
-    margin: -1.5rem auto 4rem;
+    font-family: var(--font-quote);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.6rem;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    word-spacing: 0.15em;
+    text-align: center;
+}
+
+.aboutme-subtitle br {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .aboutme-subtitle {
+        font-size: 1.3rem;
+    }
+}
+
+.subtitle-line {
+    display: block;
+    padding-left: 0.04em;
 }
 
 .aboutme-row {
@@ -1810,10 +1774,6 @@ body.loading .hero * {
     .aboutme-row.reverse .aboutme-images {
         order: initial;
     }
-
-    .aboutme-subtitle {
-        font-size: 1.1rem;
-    }
 }
 
 .aboutme-images > img {
@@ -1840,7 +1800,7 @@ body.loading .hero * {
     height: auto;
     object-fit: contain;
     border-radius: 16px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 15px 35px var(--black-a60);
 }
 
 .collage.a img:first-child {
@@ -1879,20 +1839,6 @@ body.loading .hero * {
     z-index: 2;
 }
 
-/* Cursive subtitle */
-.aboutme-subtitle {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-style: italic;
-    font-size: 1.6rem;
-    line-height: 1.5;
-}
-
-@media (max-width: 768px) {
-    .aboutme-subtitle {
-        font-size: 1.3rem;
-    }
-}
-
 /* Collage rows: wider image column so the photos are about 30% bigger */
 .aboutme-row.wide {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -1910,14 +1856,14 @@ body.loading .hero * {
 .aboutme-images > img:hover,
 .collage img:hover,
 .collage:hover img {
-    box-shadow: 1px 1px 13px #20232e, -1px -1px 13px #545b78;
+    box-shadow: 1px 1px 13px var(--c-20232e), -1px -1px 13px var(--c-545b78);
     transition: box-shadow 500ms;
 }
 
 .aboutme-images > img:active,
 .collage img:active,
 .collage:active img {
-    box-shadow: 1px 1px 13px #20232e, -1px -1px 33px #545b78;
+    box-shadow: 1px 1px 13px var(--c-20232e), -1px -1px 33px var(--c-545b78);
     transition: box-shadow 100ms;
 }
 
@@ -1959,30 +1905,16 @@ body.loading .hero * {
     }
 }
 
-/* About me subtitle: bold, with wider letter and word spacing */
-.aboutme-subtitle {
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    word-spacing: 0.25em;
-}
-
-/* About me subtitle: flag at the left, each sentence on its own line */
-.aboutme-subtitle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    max-width: none;
-}
-
 .subtitle-flag {
     width: 48px;
     height: 48px;
     flex-shrink: 0;
 }
 
-.subtitle-text {
-    text-align: left;
+.subtitle-flag-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
 }
 
 @media (min-width: 1100px) {
@@ -1991,109 +1923,16 @@ body.loading .hero * {
     }
 }
 
-/* Flag sits centred between the subtitle and the first passage */
-.aboutme-subtitle {
-    display: block;
-    text-align: center;
-    margin-bottom: 1.5rem;
-}
-
-.subtitle-flag-wrap {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 2rem;
-}
-
-/* Flag is centred over the first passage only */
-.aboutme-text .subtitle-flag-wrap {
-    margin-bottom: 1rem;
-}
-.aboutme-subtitle {
-    margin-bottom: 3rem;
-}
-
-/* Subtitle: each line centred on its own (overflow spreads evenly both sides) */
-.aboutme-subtitle {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    word-spacing: 0.15em;
-}
-
-.aboutme-subtitle br {
-    display: none;
-}
-
-.subtitle-line {
-    display: block;
-    padding-left: 0.04em;
-}
-
-/* Subtitle: line gap reduced by 25% (extra leading 0.5em -> 0.375em) */
-.aboutme-subtitle {
-    line-height: 1.375;
-}
-
-/* Subtitle: line gap reduced by another 25% (extra leading 0.375em -> 0.28em) */
-.aboutme-subtitle {
-    line-height: 1.28;
-}
-
-/* Subtitle: line gap reduced by another 25% (extra leading 0.28em -> 0.21em) */
-.aboutme-subtitle {
-    line-height: 1.21;
-}
-
-/* Subtitle: line gap reduced by another 25% (extra leading 0.21em -> 0.16em) */
-.aboutme-subtitle {
-    line-height: 1.16;
-}
-
-/* Subtitle: line spacing 1.1 */
-.aboutme-subtitle {
-    line-height: 1.1;
-}
-
-/* Subtitle: line spacing 1.0 */
-.aboutme-subtitle {
-    line-height: 1;
-}
-
-/* Last row: image 6 sits next to its passage (gap cut by about 75%) */
+/* Last row: image 6 sits next to its passage */
 @media (min-width: 769px) {
     .aboutme-row.reverse:not(.wide) .aboutme-images {
         display: flex;
         justify-content: flex-end;
-        padding-right: 30px;
-    }
-}
-
-/* Image 6 gap reduced another 5% (46px -> 44px) */
-@media (min-width: 769px) {
-    .aboutme-row.reverse:not(.wide) .aboutme-images {
-        padding-right: 28px;
-    }
-}
-
-/* Gap between images 4/5 and image 6 increased by 10% (1rem -> 1.1rem) */
-.aboutme-row.wide:not(.reverse) {
-    margin-bottom: 1.1rem;
-}
-
-/* Image 6 gap reduced another 10% (44px -> 40px) */
-@media (min-width: 769px) {
-    .aboutme-row.reverse:not(.wide) .aboutme-images {
         padding-right: 24px;
     }
 }
 
-/* Gap between images 4/5 and image 6 increased another 10% (1.1rem -> 1.21rem) */
-.aboutme-row.wide:not(.reverse) {
-    margin-bottom: 1.21rem;
-}
-
-/* Gap between the third text/image row and image 6 increased another 20% (1.21rem -> 1.45rem) */
+/* Gap between the third text/image row and image 6 */
 .aboutme-row.wide:not(.reverse) {
     margin-bottom: 1.45rem;
 }
@@ -2197,15 +2036,15 @@ button, input, textarea, select {
 
 /* CSWP certificate: opens the verification link, with the Uiverse (TimTrayler) button effect */
 .cert-link {
-    --hover-shadows: 16px 16px 33px #121212, -16px -16px 33px #303030;
+    --hover-shadows: 16px 16px 33px var(--c-121212), -16px -16px 33px var(--c-303030);
     --accent: var(--accent-1);
     display: block;
     width: fit-content;
     margin: 1.5rem auto 0;
     padding: 1em 2em;
     border-radius: 1.1em;
-    background-color: #212121;
-    box-shadow: 13px 13px 10px #1c1c1c, -13px -13px 10px #262626;
+    background-color: var(--c-212121);
+    box-shadow: 13px 13px 10px var(--c-1c1c1c), -13px -13px 10px var(--c-262626);
     cursor: pointer;
     transition: box-shadow ease-in-out 0.3s, background-color ease-in-out 0.1s, transform ease-in-out 0.1s;
 }
@@ -2241,7 +2080,7 @@ button, input, textarea, select {
 }
 
 .cert-link:hover .skill-block-img {
-    filter: drop-shadow(10px 10px 16px #121212) drop-shadow(-8px -8px 16px #303030);
+    filter: drop-shadow(10px 10px 16px var(--c-121212)) drop-shadow(-8px -8px 16px var(--c-303030));
 }
 
 .cert-link:active {
@@ -2266,10 +2105,20 @@ button, input, textarea, select {
     text-align: center;
 }
 
-/* Credential ID: same hover animation as the social icons (blue -> white, lifts and grows) */
+/* Credential ID button: outlined pill, text slides to "Open cv.virtualtester.com" on hover (adapted from Uiverse.io by Sergestra) */
+.resume-cert .skill-block-img {
+    margin-bottom: 2.5rem;
+}
+
 .cert-id .footer-link {
-    display: inline-block;
-    transition: color 0.2s ease, transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    height: 48px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 50px;
+    transition: 0.6s cubic-bezier(.16, 1, .3, 1);
 }
 
 .cert-id .footer-link:hover {
@@ -2278,30 +2127,15 @@ button, input, textarea, select {
     text-decoration: none;
 }
 
-/* Credential ID: text slides to "Open cv.virtualtester.com" on hover (adapted from Uiverse.io by Sergestra) */
-.cert-id .footer-link {
-    display: flex;
-    flex-direction: column;
-    width: fit-content;
-    height: 50px;
-    margin: 0 auto;
-    overflow: hidden;
-    border-radius: 0.5em;
-    box-shadow: 0 0.625em 1em 0 rgba(82, 137, 173, 0.35);
-    transition: 0.6s cubic-bezier(.16, 1, .3, 1);
-}
-
-.cert-id .footer-link:hover {
-    box-shadow: 0 0.625em 1em 0 rgba(172, 188, 191, 0.35);
-}
-
 .cert-id .footer-link:active {
     transform: scale(0.95);
 }
 
 .cert-id .swap {
     display: block;
+    flex: 0 0 48px;
     width: 100%;
+    height: 48px;
     transform: translateY(0);
     transition: 0.6s cubic-bezier(.16, 1, .3, 1);
 }
@@ -2310,48 +2144,21 @@ button, input, textarea, select {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 50px;
-    padding: 0.75em 1.5em;
+    height: 48px;
+    padding: 0 clamp(1rem, 4vw, 2rem);
+    border-radius: 50px;
+    box-shadow: inset 0 0 0 2px var(--accent-1);
     white-space: nowrap;
     font-weight: 700;
     color: var(--primary-text);
 }
 
 .cert-id .swap:nth-child(1) {
-    background-color: #243C4C;
+    background-color: transparent;
 }
 
 .cert-id .swap:nth-child(2) {
     background-color: var(--accent-1);
-}
-
-.cert-id .footer-link:hover .swap {
-    transform: translateY(-50px);
-}
-
-/* Credential ID button: pill shape with the site's outline style, no blur, more space under the badge */
-.resume-cert .skill-block-img {
-    margin-bottom: 2.5rem;
-}
-
-.cert-id .footer-link,
-.cert-id .footer-link:hover {
-    box-shadow: none;
-}
-
-.cert-id .footer-link {
-    box-sizing: border-box;
-    border: 2px solid var(--accent-1);
-    border-radius: 50px;
-}
-
-.cert-id .swap > span {
-    height: 46px;
-    padding: 0 2rem;
-}
-
-.cert-id .swap:nth-child(1) {
-    background-color: transparent;
 }
 
 .cert-id .swap:nth-child(1) > span {
@@ -2363,7 +2170,7 @@ button, input, textarea, select {
 }
 
 .cert-id .footer-link:hover .swap {
-    transform: translateY(-46px);
+    transform: translateY(-48px);
 }
 
 /* Experience, Volunteer, Education and Skills headings centred like the other section titles */
@@ -2475,4 +2282,104 @@ button, input, textarea, select {
     .section-title {
         margin-bottom: 2.5rem;
     }
+}
+
+/* Without JavaScript (disabled, or script.js failed to load) nothing may stay hidden */
+.no-js .loader-overlay,
+.no-js .project-pagination,
+.no-js .project-filters {
+    display: none;
+}
+
+.no-js body.loading {
+    overflow: auto;
+}
+
+.no-js body.loading .hero * {
+    animation-play-state: running;
+}
+
+.no-js .project-card,
+.no-js .fade-in,
+.no-js .slide-in-left,
+.no-js .slide-in-right {
+    opacity: 1;
+    transform: none;
+}
+
+.no-js .project-section-header {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    margin: 2rem 0 1.5rem !important;
+}
+
+/* Keyboard focus: shown instantly, only for keyboard users */
+:focus-visible {
+    outline: 2px solid var(--primary-text);
+    outline-offset: 3px;
+}
+
+.project-card[data-project]:focus-visible::after {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+        scroll-behavior: auto !important;
+    }
+
+    .loader .square {
+        animation: none !important;
+    }
+}
+
+/* Phones only (portrait and landscape): smaller text. Tablet and desktop are unchanged. */
+@media (max-width: 600px), (max-width: 950px) and (max-height: 500px) {
+    body { font-size: 0.9375rem; }
+
+    .hero-subtitle { font-size: 1.0625rem; }
+    .section-title { font-size: 1.7rem; }
+    .aboutme-subtitle { font-size: 1.125rem; }
+    .aboutme-text p { font-size: 0.97rem; }
+
+    .resume-heading { font-size: 1.375rem; }
+    .resume-entry-main h4,
+    .resume-skill-row h4,
+    .resume-cert h4 { font-size: 1.0625rem; }
+    .resume-desc,
+    .resume-org,
+    .resume-list li,
+    .resume-list.two-col li,
+    .resume .dot-skill-list li { font-size: 0.9375rem; }
+    .resume-date,
+    .resume-location { font-size: 0.875rem; }
+
+    .btn,
+    .filter-btn { font-size: 0.9375rem; }
+
+    .project-content h3 { font-size: 1.0625rem; }
+    .project-content p { font-size: 0.9375rem; }
+    .tool { font-size: 0.875rem; }
+
+    .modal-title { font-size: 1.25rem; }
+    .section-heading { font-size: 1.1875rem; }
+    .project-description { font-size: 0.9375rem; }
+}
+
+/* The name is smaller in portrait; landscape already has its own size */
+@media (max-width: 600px) {
+    .hero-title { font-size: 1.75rem; }
+}
+
+@media (max-width: 340px) {
+    .resume-list.two-col li,
+    .resume .dot-skill-list li { font-size: 0.875rem; }
 }

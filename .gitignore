@@ -7,3 +7,6 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 .DS_Store
+
+# Local source images, not part of the site
+_originals/

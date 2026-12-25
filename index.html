@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
     <meta charset="UTF-8">
+    <script>document.documentElement.classList.remove('no-js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sasanga Athuraliya - Automotive Engineer</title>
     <meta name="description" content="Automotive Engineering graduate from CINEC Campus specialising in CAD, FEA and CFD focusing on chassis design and aerodynamics. View my portfolio.">
@@ -9,6 +10,7 @@
     <meta name="google-site-verification" content="P9LVrRu1vtXt5i8BKVdbhrcCbIGH_PuAKu8RdWVEAhc" />
 
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_GB">
     <meta property="og:site_name" content="Sasanga Athuraliya">
     <meta property="og:title" content="Sasanga Athuraliya - Automotive Engineer">
     <meta property="og:description" content="Automotive Engineering graduate from CINEC Campus specialising in CAD, FEA and CFD focusing on chassis design and aerodynamics. View my portfolio.">
@@ -22,6 +24,24 @@
     <meta name="twitter:title" content="Sasanga Athuraliya - Automotive Engineer">
     <meta name="twitter:description" content="Automotive Engineering graduate from CINEC Campus specialising in CAD, FEA and CFD focusing on chassis design and aerodynamics. View my portfolio.">
     <meta name="twitter:image" content="https://sasangaathuraliya.github.io/Portfolio/Media/SAsanga%20athuraliya%E2%80%99s%20portfolio%20website.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sasanga Athuraliya",
+        "jobTitle": "Automotive Engineer",
+        "url": "https://sasangaathuraliya.github.io/Portfolio/",
+        "image": "https://sasangaathuraliya.github.io/Portfolio/src/bw_2.png",
+        "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "CINEC Campus"
+        },
+        "sameAs": [
+            "https://www.linkedin.com/in/sasanga-athuraliya/",
+            "https://www.instagram.com/sasanga_athuraliya/"
+        ]
+    }
+    </script>
     <link rel="icon" type="image/png" href="Media/SA.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,11 +87,11 @@
                 <a href="#projects" class="nav-link">Projects</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </div>
-            <div class="hamburger" id="hamburger">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
-            </div>
+            </button>
         </div>
     </nav>
 
@@ -82,7 +102,7 @@
             <div class="container">
                 <div class="hero-layout">
                     <div class="hero-image">
-                        <img src="src/bw_2.png" alt="Susanga Athuraliya" class="hero-photo" fetchpriority="high" decoding="async">
+                        <img src="src/bw_2.png" alt="Sasanga Athuraliya" class="hero-photo" fetchpriority="high" decoding="async">
                     </div>
                     <div class="hero-content">
                         <h1 class="hero-title" aria-label="Hi, I'm Sasanga Athuraliya"><span class="title-line">Hi, I'm</span><span class="title-line">Sasanga Athuraliya</span></h1>
@@ -104,7 +124,7 @@
                 <div class="aboutme-row">
                     <div class="aboutme-text">
                         <div class="subtitle-flag-wrap"><img class="subtitle-flag" src="https://img.icons8.com/color/48/sri-lanka.png" width="48" height="48" alt="sri-lanka" loading="lazy" decoding="async"></div>
-                        <p>My name is Sasanga Athuraliya, an Automotive Engineering graduate from CINEC Campus, Malabe. I'm driven by a deep interest in chassis design, aerodynamics, and automotive design, and I'm working toward a career as an Aerodynamics Engineer or Automotive Design Engineer contributing to the kind of cutting-edge vehicle innovation that first got me hooked on this field.</p>
+                        <p>My name is Sasanga Athuraliya, an Automotive Engineering graduate from CINEC Campus, Malabe. I'm driven by a deep interest in chassis design, aerodynamics, and automotive design, and I'm working toward a career as an Aerodynamics Engineer or Automotive Design Engineer contributing to the kind of vehicle innovation that first got me hooked on this field.</p>
                     </div>
                     <div class="aboutme-images">
                         <img src="src/About me/NNJ08800.jpg" alt="Sasanga Athuraliya in a suit" decoding="async" loading="lazy">
@@ -431,7 +451,7 @@
         <!-- Projects Section -->
         <section id="projects" class="projects">
             <div class="container">
-                <h2 class="section-title">PROJECTS</h2>
+                <h2 class="section-title">Projects</h2>
                 <div class="project-filters">
                     <button class="filter-btn active" data-filter="academic">Academic</button>
                     <button class="filter-btn" data-filter="non-academic">Non-Academic</button>
@@ -843,8 +863,8 @@
         <div class="container">
             <p>&copy; 2026 Built by <a href="https://www.linkedin.com/in/sahan-lakshan-03b869257/" target="_blank" rel="noopener noreferrer" class="footer-link">Sahan Lakshan</a> &amp; me</p>
         </div>
-        <button class="back-to-top" id="back-to-top">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="12" y1="19" x2="12" y2="5"></line>
                 <polyline points="5,12 12,5 19,12"></polyline>
             </svg>
@@ -857,7 +877,7 @@
     <div class="modal-overlay" id="biomorphicChassisModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('biomorphicChassisModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('biomorphicChassisModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Biomorphic Generative Design & Lattice-Integrated Formula Student Chassis</h2>
@@ -867,7 +887,7 @@
                 <div class="project-section">
                     <h3 class="section-heading">The Challenge</h3>
                     <p class="project-description">
-                        Formula Student regulations demand lightweight yet structurally robust chassis designs. The challenge was to enhance the stiffness-to-weight ratio of a baseline spaceframe design through biomorphic topology optimization while maintaining FS-UK 2025 regulatory compliance. Target outcomes were a 30% mass reduction, a 2.0+ safety factor and a 15% stiffness-to-weight improvement.
+                        Formula Student regulations demand lightweight yet structurally strong chassis designs. The challenge was to enhance the stiffness-to-weight ratio of a baseline spaceframe design through biomorphic topology optimization while maintaining FS-UK 2025 regulatory compliance. Target outcomes were a 30% mass reduction, a 2.0+ safety factor and a 15% stiffness-to-weight improvement.
                     </p>
                 </div>
 
@@ -940,7 +960,7 @@
     <div class="modal-overlay" id="phoneSimModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('phoneSimModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('phoneSimModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">PhoneSim: Smartphone-Integrated Driving Simulation Controller</h2>
@@ -1027,7 +1047,7 @@
     <div class="modal-overlay" id="automotiveLabModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('automotiveLabModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('automotiveLabModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Automotive Laboratory Rack</h2>
@@ -1068,7 +1088,7 @@
     <div class="modal-overlay" id="dashboardPanelModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('dashboardPanelModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('dashboardPanelModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Dashboard Panel for Engine Test Bench</h2>
@@ -1106,7 +1126,7 @@
     <div class="modal-overlay" id="engineTestBenchModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('engineTestBenchModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('engineTestBenchModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Engine Test Bench Sample Design</h2>
@@ -1144,7 +1164,7 @@
     <div class="modal-overlay" id="sinkTubModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('sinkTubModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('sinkTubModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Sink & Tub with Cupboard</h2>
@@ -1196,7 +1216,7 @@
     <div class="modal-overlay" id="pulleySystemModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('pulleySystemModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('pulleySystemModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Pulley for Gear Mechanism System</h2>
@@ -1232,7 +1252,7 @@
     <div class="modal-overlay" id="sinhalaLettersModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('sinhalaLettersModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('sinhalaLettersModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Sinhala Letter Cake Cutters for 3D Printing & Laser Cutting</h2>
@@ -1294,7 +1314,7 @@
     <div class="modal-overlay" id="tableStandModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('tableStandModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('tableStandModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Multifunctional Table Decoration Stand for Branding & Information Display</h2>
@@ -1331,7 +1351,7 @@
     <div class="modal-overlay" id="tracRideEnclosureModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('tracRideEnclosureModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('tracRideEnclosureModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Enclosure for Control Unit</h2>
@@ -1368,7 +1388,7 @@
     <div class="modal-overlay" id="tunnelDesignModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('tunnelDesignModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('tunnelDesignModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Tunnel Design for Sucking Mechanism</h2>
@@ -1407,7 +1427,7 @@
     <div class="modal-overlay" id="thermalCollectorModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('thermalCollectorModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('thermalCollectorModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Thermal Collector for Heat Dissipation Analysis</h2>
@@ -1451,7 +1471,7 @@
     <div class="modal-overlay" id="airDuctModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('airDuctModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('airDuctModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Air Duct Design for Electric Tray Dryer</h2>
@@ -1493,7 +1513,7 @@
     <div class="modal-overlay" id="enclosureModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('enclosureModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('enclosureModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Enclosure Design for IoT Indoor Air Quality Monitoring System</h2>
@@ -1541,7 +1561,7 @@
     <div class="modal-overlay" id="f1CarModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('f1CarModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('f1CarModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">F1 Car for Simulation Purposes</h2>
@@ -1609,7 +1629,7 @@
     <div class="modal-overlay" id="inlineEngineModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('inlineEngineModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('inlineEngineModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Inline Four Cylinder Engine Sample Design</h2>
@@ -1649,7 +1669,7 @@
     <div class="modal-overlay" id="plasticBoatModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('plasticBoatModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('plasticBoatModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Plastic Extractor Boat</h2>
@@ -1721,7 +1741,7 @@
     <div class="modal-overlay" id="athwalaModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('athwalaModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('athwalaModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Athwala</h2>
@@ -1750,7 +1770,7 @@
     <div class="modal-overlay" id="ecoGenesisModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('ecoGenesisModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('ecoGenesisModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">EcoGenesis</h2>
@@ -1779,7 +1799,7 @@
     <div class="modal-overlay" id="numinousModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('numinousModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('numinousModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">නියුmiனொ (Numinous)</h2>
@@ -1817,7 +1837,7 @@
     <div class="modal-overlay" id="starSeekersModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('starSeekersModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('starSeekersModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Star Seekers</h2>
@@ -1856,7 +1876,7 @@
     <div class="modal-overlay" id="shockWheelModal">
         <div class="modal-content">
             <div class="modal-header">
-                <button class="close-btn" onclick="closeProjectModal('shockWheelModal')">
+                <button class="close-btn" aria-label="Close" onclick="closeProjectModal('shockWheelModal')">
                     <i class="fas fa-times"></i>
                 </button>
                 <h2 class="modal-title">Shock Spoke Wheel Mechanism</h2>
@@ -1913,22 +1933,22 @@
     <!-- Image Viewer Modal -->
     <div class="image-viewer-overlay" id="imageViewer">
         <div class="image-viewer-content">
-            <button class="image-viewer-close" onclick="closeImageViewer()">
+            <button class="image-viewer-close" aria-label="Close image" onclick="closeImageViewer()">
                 <i class="fas fa-times"></i>
             </button>
             <img id="viewerImage" src="" alt="Full size image" loading="lazy" decoding="async">
             <div class="image-viewer-controls">
-                <button class="viewer-btn" onclick="previousImage()">
+                <button class="viewer-btn" aria-label="Previous image" onclick="previousImage()">
                     <i class="fas fa-chevron-left"></i>
                 </button>
                 <span class="image-counter" id="imageCounter">1 / 1</span>
-                <button class="viewer-btn" onclick="nextImage()">
+                <button class="viewer-btn" aria-label="Next image" onclick="nextImage()">
                     <i class="fas fa-chevron-right"></i>
                 </button>
             </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js" onerror="document.documentElement.classList.add('no-js')"></script>
 </body>
 </html>

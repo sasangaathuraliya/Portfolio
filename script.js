@@ -3,18 +3,23 @@ const hamburger = document.getElementById('hamburger');
 const navMenu = document.getElementById('nav-menu');
 const backToTopBtn = document.getElementById('back-to-top');
 const scrollProgressBar = document.getElementById('scroll-progress');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
 
 // Navigation Toggle
+function setMenuOpen(open) {
+    hamburger.classList.toggle('active', open);
+    navMenu.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+}
 hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
+    setMenuOpen(!navMenu.classList.contains('active'));
 });
 
 // Close mobile menu when clicking on a link
 document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
+        setMenuOpen(false);
     });
 });
 
@@ -38,7 +43,7 @@ function toggleBackToTop() {
 backToTopBtn.addEventListener('click', () => {
     window.scrollTo({
         top: 0,
-        behavior: 'smooth'
+        behavior: scrollBehavior
     });
 });
 
@@ -83,7 +88,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             const offsetTop = target.offsetTop - 80; // Account for fixed navbar
             window.scrollTo({
                 top: offsetTop,
-                behavior: 'smooth'
+                behavior: scrollBehavior
             });
         }
     });
@@ -197,18 +202,6 @@ function positionUnderlineInitially() {
 document.addEventListener('DOMContentLoaded', positionUnderlineInitially);
 window.addEventListener('load', positionUnderlineInitially);
 window.addEventListener('resize', positionUnderlineInitially);
-// Parallax effect for floating shapes
-function updateFloatingShapes() {
-    const shapes = document.querySelectorAll('.floating-shape');
-    const scrolled = window.scrollY;
-    const rate = scrolled * -0.5;
-
-    shapes.forEach((shape, index) => {
-        const speed = (index + 1) * 0.2;
-        shape.style.transform = `translateY(${rate * speed}px) rotate(${scrolled * 0.1}deg)`;
-    });
-}
-
 // Typing effect for hero title
 function typeWriter(element, text, speed = 100) {
     let i = 0;
@@ -227,6 +220,7 @@ function typeWriter(element, text, speed = 100) {
 
 // Initialize typing effect when page loads: line 1, then line 2
 window.addEventListener('DOMContentLoaded', () => {
+    if (reduceMotion) return; // leave the name in place instead of typing it
     const lines = Array.from(document.querySelectorAll('.hero-title .title-line'));
     const texts = lines.map(l => l.textContent);
     lines.forEach(l => { l.textContent = ''; });
@@ -253,28 +247,19 @@ window.addEventListener('DOMContentLoaded', () => {
 window.addEventListener('scroll', () => {
     toggleBackToTop();
     updateActiveNavLink();
-    updateFloatingShapes();
 });
 
 // Initialize observers and animations
 document.addEventListener('DOMContentLoaded', () => {
     observeElements();
     staggerProjectCards();
-    
-    // Initial show for project cards
-    setTimeout(() => {
-        projectCards.forEach(card => {
-            card.classList.add('show');
-        });
-    }, 500);
 });
 
 // Resize event for responsive adjustments
 window.addEventListener('resize', () => {
     // Close mobile menu on resize
     if (window.innerWidth > 768) {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
+        setMenuOpen(false);
     }
 });
 
@@ -318,14 +303,12 @@ function throttle(func, wait, options) {
 const throttledScroll = throttle(() => {
     toggleBackToTop();
     updateActiveNavLink();
-    updateFloatingShapes();
     updateScrollProgress();
 }, 16); // ~60fps
 
 window.removeEventListener('scroll', () => {
     toggleBackToTop();
     updateActiveNavLink();
-    updateFloatingShapes();
 });
 
 window.addEventListener('scroll', throttledScroll);
@@ -410,13 +393,70 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+// Keyboard access: cards and pop-up pictures behave like buttons
+function makeButton(element, label) {
+    element.setAttribute('tabindex', '0');
+    element.setAttribute('role', 'button');
+    element.setAttribute('aria-label', label);
+    element.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        element.click();
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.project-card[data-project]').forEach(card => {
+        makeButton(card, card.querySelector('h3').textContent.trim() + ': open details');
+    });
+    document.querySelectorAll('.project-images .project-image').forEach(picture => {
+        makeButton(picture, 'Enlarge image: ' + picture.querySelector('img').alt);
+    });
+    document.querySelectorAll('.modal-overlay, .image-viewer-overlay').forEach(overlay => {
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        const title = overlay.querySelector('.modal-title');
+        if (title) {
+            title.id = overlay.id + 'Title';
+            overlay.setAttribute('aria-labelledby', title.id);
+        } else {
+            overlay.setAttribute('aria-label', 'Image viewer');
+        }
+    });
+});
+
+// The element to return focus to when each dialog closes
+let modalOpener = null;
+let viewerOpener = null;
+
+// Tab stays inside whichever dialog is on top
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const dialog = document.querySelector('.image-viewer-overlay.show') || document.querySelector('.modal-overlay.show');
+    if (!dialog) return;
+    const items = Array.from(dialog.querySelectorAll('button, a[href], [tabindex="0"]'));
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    const outside = !dialog.contains(document.activeElement);
+    if (e.shiftKey && (outside || document.activeElement === first)) {
+        e.preventDefault();
+        last.focus();
+    } else if (!e.shiftKey && (outside || document.activeElement === last)) {
+        e.preventDefault();
+        first.focus();
+    }
+});
+
 // Project modal functions
 function openProjectModal(projectType) {
     const modalId = projectType + 'Modal';
     const modal = document.getElementById(modalId);
     if (modal) {
+        modalOpener = document.activeElement;
         modal.classList.add('show');
         document.body.style.overflow = 'hidden';
+        modal.querySelector('.close-btn').focus({ preventScroll: true });
     }
 }
 
@@ -424,7 +464,8 @@ function closeProjectModal(modalId) {
     const modal = document.getElementById(modalId);
     if (modal) {
         modal.classList.remove('show');
-        document.body.style.overflow = 'auto';
+        document.body.style.overflow = '';
+        if (modalOpener) modalOpener.focus({ preventScroll: true });
     }
 }
 
@@ -631,11 +672,16 @@ function openImageViewer(element, imageSetName) {
     
     viewerImg.src = currentImageSet[currentImageIndex];
     counter.textContent = `${currentImageIndex + 1} / ${currentImageSet.length}`;
+    viewerOpener = document.activeElement;
     viewer.classList.add('show');
+    viewer.querySelector('.image-viewer-close').focus({ preventScroll: true });
 }
 
 function closeImageViewer() {
-    document.getElementById('imageViewer').classList.remove('show');
+    const viewer = document.getElementById('imageViewer');
+    if (!viewer.classList.contains('show')) return;
+    viewer.classList.remove('show');
+    if (viewerOpener) viewerOpener.focus({ preventScroll: true });
 }
 
 function nextImage() {
@@ -665,6 +711,8 @@ function updateImageViewer() {
 // Close image viewer with Escape key
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+        // Esc closes only the viewer, leaving the project pop-up open behind it
+        if (document.querySelector('.image-viewer-overlay.show')) e.stopImmediatePropagation();
         closeImageViewer();
     } else if (e.key === 'ArrowLeft') {
         previousImage();
@@ -720,7 +768,9 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Create dots for current category
         for (let i = 0; i < state.totalPages; i++) {
-            const dot = document.createElement('span');
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', 'Page ' + (i + 1));
             dot.className = 'pagination-dot' + (i === state.currentPage ? ' active' : '');
             dot.addEventListener('click', () => {
                 state.currentPage = i;
