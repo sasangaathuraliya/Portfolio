@@ -1,0 +1,219 @@
+/* Page for car.html. Colours and fonts come from the tokens in styles.css. */
+
+.car-page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.25rem 0 2rem;
+    text-align: center;
+}
+
+/* Text and buttons keep a margin; the car area uses the whole width, so there is room to move the car */
+.car-page > :not(.car-stage) {
+    margin-inline: var(--shell-gutter);
+    max-width: calc(100% - 2 * var(--shell-gutter));
+}
+
+.car-back {
+    align-self: flex-start;
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent-1);
+    text-decoration: none;
+}
+
+.car-back:hover {
+    text-decoration: underline;
+}
+
+/* Shown inside the side panel on the main page, where the close button replaces the back link */
+.in-panel .car-back {
+    visibility: hidden;
+}
+
+/* A widened panel: the height goes to the car */
+.is-big .car-back,
+.is-big .car-title,
+.is-big .car-hint {
+    display: none;
+}
+
+.is-big .car-page {
+    padding-top: 0;
+}
+
+.is-big .car-stage {
+    height: max(260px, calc(100vh - 7.5rem));
+    height: max(260px, calc(100svh - 7.5rem));
+    margin: 0 0 0.5rem;
+}
+
+/* The light and dark switch sits level with the back link */
+.car-page > .theme-toggle {
+    position: absolute;
+    top: calc(1.25rem + 6px);
+    right: var(--shell-gutter);
+    margin: 0;
+    translate: none;
+    z-index: 1;
+}
+
+.car-title {
+    font-size: clamp(1.6rem, 5vw, 2.5rem);
+    line-height: 1.2;
+    overflow-wrap: break-word;
+}
+
+.car-hint {
+    color: var(--muted);
+}
+
+.hint-touch {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .hint-mouse {
+        display: none;
+    }
+
+    .hint-touch {
+        display: inline;
+    }
+}
+
+/* The soft glow behind the car keeps its black parts visible on the black page */
+.car-stage {
+    position: relative;
+    width: 100%;
+    /* as tall as fits, with the title above and the view buttons below still on screen */
+    height: clamp(260px, min(85vw, 100vh - 17rem), 720px);
+    height: clamp(260px, min(85vw, 100svh - 17rem), 720px);
+    margin: 0.5rem 0 1rem;
+    background: radial-gradient(closest-side, var(--accent-a18), transparent);
+}
+
+/* Wider than a phone, the page never outgrows its window: the car area gives up the height,
+   so no scrollbar appears beside the close button and the credit line stays on screen */
+@media (min-width: 601px) {
+    .car-page {
+        max-height: 100vh;
+        max-height: 100svh;
+    }
+
+    .car-page > * {
+        flex-shrink: 0;
+    }
+
+    .car-page > .car-stage {
+        flex-shrink: 1;
+        min-height: 260px;
+    }
+}
+
+.car-stage canvas,
+.car-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.car-stage canvas {
+    cursor: grab;
+}
+
+.car-stage canvas:active {
+    cursor: grabbing;
+}
+
+.car-poster {
+    object-fit: contain;
+}
+
+.car-status {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    color: var(--accent-2);
+}
+
+.car-views,
+.car-models {
+    display: flex;
+    gap: 0.4rem;
+    width: min(30rem, calc(100% - 2 * var(--shell-gutter)));
+}
+
+.car-views {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Six views make two tidy rows on a phone */
+@media (max-width: 480px) {
+    .car-views {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.car-views[hidden],
+.car-models[hidden] {
+    display: none;
+}
+
+.car-models {
+    justify-content: center;
+    margin-top: 0.75rem;
+    position: relative;
+    z-index: 1;
+}
+
+.car-credit a {
+    color: var(--accent-1);
+}
+
+.car-views button,
+.car-models button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 0.4rem 0.35rem;
+    font-size: 0.95rem;
+    color: var(--accent-1);
+    background: transparent;
+    border: 2px solid var(--accent-1);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.car-models button {
+    flex: 0 1 9rem;
+}
+
+.car-views button[aria-pressed="true"],
+.car-views button:hover,
+.car-models button[aria-pressed="true"],
+.car-models button:hover {
+    color: var(--on-accent);
+    background: var(--accent-1);
+}
+
+.car-credit {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .car-views button,
+    .car-models button {
+        transition: none;
+    }
+}

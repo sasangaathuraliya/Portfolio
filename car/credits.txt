@@ -1,0 +1,16 @@
+3D model credits
+
+2026 car
+"F1 2026 cad concept" by Qvist_designs
+https://sketchfab.com/3d-models/f1-2026-cad-concept-ea3bde709b1e4dc9b0ec8557d106ed42
+https://sketchfab.com/Qvist_Designs
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Changes made: colours added, fewer triangles, file compressed for the web.
+
+2023 car
+"F1 2023 Model" by Juan Chavez (IngenioJC), from the GrabCAD community
+Changes made: colours added, fewer triangles, file compressed for the web.
+
+2022 car
+3D model from the GrabCAD community.

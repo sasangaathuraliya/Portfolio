@@ -2,7 +2,6 @@
 const hamburger = document.getElementById('hamburger');
 const navMenu = document.getElementById('nav-menu');
 const backToTopBtn = document.getElementById('back-to-top');
-const scrollProgressBar = document.getElementById('scroll-progress');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
 
@@ -24,14 +23,6 @@ document.querySelectorAll('.nav-link').forEach(link => {
 });
 
 // Back to Top Button
-// Fill the top progress bar in step with how far the page is scrolled
-function updateScrollProgress() {
-    if (!scrollProgressBar) return;
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-    scrollProgressBar.style.transform = 'scaleX(' + progress + ')';
-}
-
 function toggleBackToTop() {
     if (window.scrollY > 400) {
         backToTopBtn.classList.add('show');
@@ -303,7 +294,6 @@ function throttle(func, wait, options) {
 const throttledScroll = throttle(() => {
     toggleBackToTop();
     updateActiveNavLink();
-    updateScrollProgress();
 }, 16); // ~60fps
 
 window.removeEventListener('scroll', () => {
@@ -313,13 +303,9 @@ window.removeEventListener('scroll', () => {
 
 window.addEventListener('scroll', throttledScroll);
 
-// The page can load part-way down, and a resize changes how far there is to scroll
-window.addEventListener('resize', updateScrollProgress);
-
 // Add loading animation
 window.addEventListener('load', () => {
     document.body.classList.add('loaded');
-    updateScrollProgress();
 });
 
 // Easter egg - Konami code
@@ -991,10 +977,10 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// Loading screen: hide once the page has loaded (shown at least 500ms), then start the hero intro
+// Loading screen: hide as soon as the top of the page is ready (font and hero photo),
+// without waiting for everything further down, then start the hero intro
 (function() {
     const loader = document.getElementById('page-loader');
-    const startTime = Date.now();
     let done = false;
 
     function hideLoader() {
@@ -1008,10 +994,11 @@ document.addEventListener('keydown', (e) => {
         window.dispatchEvent(new Event('siteLoaded'));
     }
 
-    window.addEventListener('load', () => {
-        setTimeout(hideLoader, Math.max(0, 500 - (Date.now() - startTime)));
-    });
-    setTimeout(hideLoader, 4000); // fallback so it can never get stuck
+    const photo = document.querySelector('.hero-photo');
+    Promise.all([photo && photo.decode(), document.fonts && document.fonts.ready])
+        .catch(() => {})
+        .then(hideLoader);
+    setTimeout(hideLoader, 2500); // fallback so it can never get stuck
 })();
 
 // Fit each visible card's description to the free space; "..." appears only when text is cut

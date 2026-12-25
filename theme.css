@@ -1,0 +1,163 @@
+/* Light and dark mode. Dark is the site's own look in styles.css; this file adds the light one.
+   The switch follows the design of 21st.dev's Theme Toggle by ayushmxxn. */
+
+:root {
+    --toggle-bg: #09090b;
+    --toggle-line: #27272a;
+    --toggle-knob: #27272a;
+    --toggle-on: #ffffff;
+    --toggle-off: #6b7280;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    /* Only the dark surfaces turn light. The blue (--accent-1) is the same as in dark mode. */
+    --primary-bg: #DFE8EF;
+    --primary-text: #0B151D;
+    --accent-2: #3F5763;
+    --highlight: #3F5763;
+    --muted: #3F5A6C;
+    --muted-on-card: #3F5A6C;
+    --card-bg: rgba(82, 137, 173, 0.18);
+    --shadow: rgba(20, 40, 55, 0.18);
+
+    --white-a4: rgba(82, 137, 173, 0.09);
+    --black-a95: rgba(223, 232, 239, 0.97);
+    --black-a50: rgba(20, 40, 55, 0.22);
+    --black-a30: rgba(20, 40, 55, 0.14);
+    --black-a60: rgba(20, 40, 55, 0.24);
+    --silver-a20: rgba(63, 87, 99, 0.18);
+    --silver-a40: rgba(63, 87, 99, 0.32);
+    --c-698696: #3F5A6C;
+    --c-243c4c: #B4C6D3;
+    --c-20232e: #C6D4DE;
+    --c-545b78: #EEF3F7;
+    --c-121212: #BFCCD6;
+    --c-303030: #F2F6F9;
+    --c-212121: #E4ECF2;
+    --c-1c1c1c: #C6D3DC;
+    --c-262626: #F0F5F8;
+    --light-card: rgba(82, 137, 173, 0.09);
+
+    --toggle-bg: #EEF3F7;
+    --toggle-line: #B4C6D3;
+    --toggle-knob: #D3DEE6;
+    --toggle-on: #374151;
+    --toggle-off: #000000;
+
+    /* The photo viewer keeps a dark backdrop in both modes, so it keeps these */
+    --night-bg: #000000;
+    --night-text: #F4FCFB;
+}
+
+:root[data-theme="light"] .image-viewer-overlay {
+    --primary-bg: var(--night-bg);
+    --primary-text: var(--night-text);
+    color: var(--primary-text);
+}
+
+:root[data-theme="light"] .resume-card {
+    --resume-card-bg: var(--light-card);
+}
+
+/* The wreaths take the site's blue on a pale page */
+:root[data-theme="light"] .award-laurel {
+    fill: var(--accent-1);
+}
+
+/* A pale menu needs an edge, or its links seem to float over the page */
+@media (max-width: 768px) {
+    :root[data-theme="light"] .nav-menu.active {
+        box-shadow: 0 16px 24px var(--shadow);
+    }
+}
+
+/* The cut-out photo needs no frame on a pale page */
+:root[data-theme="light"] .hero-photo {
+    border-color: transparent;
+    box-shadow: none;
+}
+
+/* The switch: right end of the menu bar on a computer, beside the menu button on a phone */
+.theme-toggle {
+    position: absolute;
+    top: 50%;
+    right: max(var(--shell-gutter), calc((100% - var(--shell-max)) / 2 + var(--shell-gutter)));
+    translate: 0 -50%;
+    width: 64px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--toggle-line);
+    border-radius: 999px;
+    background: var(--toggle-bg);
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* A bigger area to tap than what is drawn */
+.theme-toggle::after {
+    content: '';
+    position: absolute;
+    inset: -7px 0;
+}
+
+.theme-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--toggle-knob);
+    transition: translate 0.3s ease, background-color 0.3s ease;
+}
+
+:root[data-theme="light"] .theme-knob {
+    translate: 32px 0;
+}
+
+.theme-toggle svg {
+    position: absolute;
+    top: 7px;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-moon {
+    left: 7px;
+    stroke: var(--toggle-on);
+}
+
+.theme-sun {
+    right: 7px;
+    stroke: var(--toggle-off);
+}
+
+:root[data-theme="light"] .theme-moon {
+    stroke: var(--toggle-off);
+}
+
+:root[data-theme="light"] .theme-sun {
+    stroke: var(--toggle-on);
+}
+
+@media (max-width: 768px) {
+    .nav-container .theme-toggle {
+        position: relative;
+        top: auto;
+        right: auto;
+        translate: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle,
+    .theme-knob {
+        transition: none;
+    }
+}

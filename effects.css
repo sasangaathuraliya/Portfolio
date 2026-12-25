@@ -1,0 +1,281 @@
+/* Extras on the main page: the Formula One side pop-up and panel, and the movement effects.
+   Removing the effects.css and effects.js lines from index.html switches all of it off.
+   Colours come from the tokens in styles.css. */
+
+/* ---------- Formula One side pop-up (appears from About Me onwards) ---------- */
+
+.f1-prompt {
+    position: fixed;
+    z-index: 1500;
+    right: calc(1rem + env(safe-area-inset-right));
+    bottom: calc(6rem + env(safe-area-inset-bottom));
+    width: min(280px, calc(100vw - 2rem));
+    padding: 1rem;
+    text-align: center;
+    background: var(--black-a95);
+    border: 1px solid var(--accent-1);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px var(--black-a60);
+    translate: calc(100% + 2rem) 0;
+    visibility: hidden;
+    transition: translate 0.5s cubic-bezier(0.2, 0.9, 0.25, 1), visibility 0.5s;
+}
+
+.f1-prompt.is-open {
+    translate: 0 0;
+    visibility: visible;
+}
+
+.f1-prompt img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.f1-title {
+    margin: 0.25rem 0 0.75rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.f1-prompt .btn {
+    padding: 0.6rem 1.5rem;
+    font-size: 1rem;
+}
+
+.f1-x {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--primary-text);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* The small tab that stays at the side after the pop-up is closed */
+.f1-tab {
+    position: fixed;
+    z-index: 999;
+    right: 0;
+    bottom: calc(6rem + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--on-accent);
+    background: var(--accent-1);
+    border-radius: 22px 0 0 22px;
+    translate: 100% 0;
+    visibility: hidden;
+    transition: translate 0.4s ease, visibility 0.4s;
+}
+
+.f1-tab.is-open {
+    translate: 0 0;
+    visibility: visible;
+}
+
+/* ---------- The panel that slides in with the 3D car ---------- */
+
+.f1-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    visibility: hidden;
+    transition: visibility 0.4s;
+}
+
+.f1-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--black-a80);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.f1-sheet {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(920px, 100%);
+    background: var(--primary-bg);
+    border-left: 1px solid var(--accent-1);
+    translate: 100% 0;
+    transition: translate 0.4s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.f1-size,
+.f1-edge {
+    display: none;
+}
+@media (min-width: 1000px) and (pointer: fine) {
+    .f1-sheet {
+        width: var(--f1-width, min(920px, 100%));
+    }
+    .f1-size {
+        display: block;
+        position: absolute;
+        top: 0.75rem;
+        left: 1rem;
+        min-height: 44px;
+        padding: 0 1.25rem;
+        font: inherit;
+        color: var(--accent-1);
+        background: var(--primary-bg);
+        border: 2px solid var(--accent-1);
+        border-radius: 25px;
+        cursor: pointer;
+    }
+    .f1-edge {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -6px;
+        width: 14px;
+        cursor: ew-resize;
+        touch-action: none;
+    }
+    .f1-edge::after {
+        content: '';
+        position: absolute;
+        top: calc(50% - 2rem);
+        left: 4px;
+        width: 5px;
+        height: 4rem;
+        border-radius: 3px;
+        background: var(--accent-1);
+    }
+    /* the car page inside must not swallow the drag */
+    .f1-sheet.is-sizing iframe {
+        pointer-events: none;
+    }
+}
+.f1-sheet iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.f1-sheet .f1-x {
+    top: 0.75rem;
+    right: 1rem; /* the same space as the Bigger button has on the left */
+    color: var(--accent-1);
+    background: var(--primary-bg);
+    border: 2px solid var(--accent-1);
+}
+
+/* shown at once when opening, so the close button can take the keyboard focus */
+.f1-panel.is-open {
+    visibility: visible;
+    transition: none;
+}
+
+.f1-panel.is-open::before {
+    opacity: 1;
+}
+
+.f1-panel.is-open .f1-sheet {
+    translate: 0 0;
+}
+
+@media (max-width: 600px), (max-height: 500px) {
+    .f1-prompt {
+        width: min(230px, calc(100vw - 2rem));
+        padding: 0.75rem;
+    }
+
+    .f1-prompt img {
+        display: none;
+    }
+
+    .f1-title {
+        margin-top: 0;
+        padding: 0 1.75rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Without JavaScript the question is an ordinary block with a link to the car page */
+.no-js .f1-prompt {
+    position: static;
+    margin: 0 auto 3rem;
+    translate: none;
+    visibility: visible;
+}
+
+.no-js .f1-x,
+.no-js .f1-tab,
+.no-js .f1-panel {
+    display: none;
+}
+
+/* ---------- Movement. effects.js adds these classes, so nothing is hidden without it ---------- */
+
+/* Rise or slide into place while scrolling */
+.fx {
+    opacity: 0;
+    translate: 0 36px;
+    transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.2, 0.9, 0.25, 1);
+    transition-delay: var(--fx-delay, 0s);
+}
+
+.fx.fx-left {
+    translate: -48px 0;
+}
+
+.fx.fx-right {
+    translate: 48px 0;
+}
+
+.fx.fx-in {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* The line under each heading draws itself */
+.section-title.fx::after {
+    scale: 0 1;
+    transition: scale 0.6s ease 0.3s;
+}
+
+.section-title.fx-in::after {
+    scale: 1 1;
+}
+
+/* The line under "About me" comes into focus word by word */
+.fx-word {
+    opacity: 0;
+    filter: blur(8px);
+    transition: opacity 0.5s ease, filter 0.5s ease;
+    transition-delay: var(--fx-delay, 0s);
+}
+
+.fx-in .fx-word {
+    opacity: 1;
+    filter: none;
+}
+
+/* Photos lean towards the mouse */
+.fx-tilt {
+    transition: transform 0.2s ease-out;
+}
+
+/* Buttons pull gently towards the mouse */
+.fx-magnet {
+    transition: translate 0.2s ease-out, transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}

@@ -40,7 +40,14 @@
     --c-1c1c1c: #1c1c1c;
     --c-262626: #262626;
     --font-body: 'SKODA Next', Arial, sans-serif;
-    --font-quote: 'Playfair Display', Georgia, serif;
+    --font-quote: 'Lora', Georgia, serif;
+    --gold-1: #FACC15;
+    --gold-2: #CA8A04;
+    --bronze-1: #B45309;
+    --bronze-2: #92400E;
+    --on-gold: #1A1400;
+    --on-bronze: #FFFFFF;
+    --on-accent: #000000;
 }
 
 /* Reset and Base Styles */
@@ -198,23 +205,6 @@ svg {
     transition: 0.3s;
 }
 
-/* Scroll Progress Bar */
-.scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: var(--accent-1);
-    /* above the navbar, so it reads as the very top edge of the page */
-    z-index: 1001;
-    /* scaled rather than resized, so scrolling never triggers layout */
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.1s ease;
-    pointer-events: none;
-}
-
 /* Hero Section */
 .hero {
     min-height: 100vh; /* fallback for browsers without svh */
@@ -336,7 +326,7 @@ svg {
 
 .btn-primary:hover {
     background: var(--accent-1);
-    color: var(--primary-bg);
+    color: var(--on-accent);
     transform: translateY(-3px) scale(1.05);
 }
 
@@ -348,7 +338,7 @@ svg {
 
 .btn-secondary:hover {
     background: var(--accent-1);
-    color: var(--primary-bg);
+    color: var(--on-accent);
     transform: translateY(-3px) scale(1.05);
 }
 
@@ -409,7 +399,7 @@ svg {
 .filter-btn:hover,
 .filter-btn.active {
     background: var(--accent-1);
-    color: var(--primary-bg);
+    color: var(--on-accent);
     border-color: var(--accent-1);
     transform: translateY(-2px);
 }
@@ -487,7 +477,7 @@ svg {
     top: 1rem;
     right: 1rem;
     background: var(--accent-1);
-    color: var(--primary-bg);
+    color: var(--on-accent);
     padding: 0.3rem 0.8rem;
     border-radius: 20px;
     font-size: 1.0625rem;
@@ -590,7 +580,7 @@ svg {
     white-space: nowrap;
     flex-shrink: 0;
     background: var(--accent-1);
-    color: var(--primary-bg);
+    color: var(--on-accent);
     padding: 0.35rem 0.9rem;
     border-radius: 15px;
     font-size: 1rem;
@@ -657,7 +647,7 @@ svg {
     background: var(--accent-1);
     border: none;
     border-radius: 50%;
-    color: var(--primary-bg);
+    color: var(--on-accent);
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
@@ -954,7 +944,7 @@ svg {
 
 .pagination-arrow:hover:not(:disabled) {
     background: var(--accent-1);
-    color: var(--primary-bg);
+    color: var(--on-accent);
     border-color: var(--highlight);
     transform: scale(1.08);
 }
@@ -1088,7 +1078,7 @@ svg {
 
 .close-btn:hover {
     background: var(--accent-1);
-    color: var(--primary-bg);
+    color: var(--on-accent);
 }
 
 .modal-body {
@@ -1302,7 +1292,7 @@ svg {
         top: -50px;
         right: 0;
         background: var(--accent-1);
-        color: var(--primary-bg);
+        color: var(--on-accent);
         border: none;
         border-radius: 50%;
         width: 40px;
@@ -1330,7 +1320,7 @@ svg {
 
     .viewer-btn {
         background: var(--accent-1);
-        color: var(--primary-bg);
+        color: var(--on-accent);
         border: none;
         border-radius: 50%;
         width: 50px;
@@ -1481,6 +1471,117 @@ body.loading .hero * {
 .loader #sq7 { margin-top: 15px; margin-left: -25px; animation: loader_5191 675ms ease-in-out 450ms infinite; }
 .loader #sq8 { margin-top: 15px; animation: loader_5191 675ms ease-in-out 525ms infinite; }
 .loader #sq9 { margin-top: 15px; margin-left: 15px; animation: loader_5191 675ms ease-in-out 600ms infinite; }
+
+/* Awards: each one inside a laurel wreath, after 21st.dev's Award by designali-in.
+   All the details sit inside the wreath; a long one makes its wreath grow taller. */
+.awards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2.5rem 2rem;
+    list-style: none;
+}
+
+.award {
+    --logo-size: 80px;
+    --award-text: 1rem;
+    flex: 1 1 27rem;
+    max-width: 35rem;
+    min-width: 0;
+    text-align: center;
+}
+
+.award-wreath {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    aspect-ratio: 892.77 / 688.08;
+    container-type: inline-size;
+}
+
+.award-laurel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: var(--accent-2);
+}
+
+.award-core {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 2cqi 20.5cqi 9cqi;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+}
+
+/* every award logo is the same white circle */
+.award .resume-logo {
+    padding: 3px;
+    background: var(--c-fff);
+}
+
+.award-place {
+    padding: 0.1rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--on-gold);
+    background: linear-gradient(90deg, var(--gold-1), var(--gold-2));
+}
+
+.award-third .award-place {
+    color: var(--on-bronze);
+    background: linear-gradient(90deg, var(--bronze-1), var(--bronze-2));
+}
+
+/* One size for all the words in every award; bold and colour set them apart */
+.award h4,
+.award-detail,
+.award .resume-org,
+.award-date {
+    margin: 0;
+    font-size: var(--award-text);
+    line-height: 1.4;
+}
+
+.award h4 {
+    font-weight: 700;
+    color: var(--primary-text);
+}
+
+.award-detail {
+    color: var(--muted);
+}
+
+.award-line {
+    width: 55%;
+    height: 1px;
+    background: var(--accent-a50);
+}
+
+.award-date {
+    font-weight: 700;
+    color: var(--primary-text);
+}
+
+/* On a phone the wreaths use a little of the card's padding, to give the words more room */
+@media (max-width: 600px) {
+    .awards {
+        margin-inline: -0.75rem;
+        gap: 2rem 0;
+    }
+
+    .award {
+        --logo-size: 68px;
+        --award-text: 0.875rem;
+    }
+}
 
 /* About section: resume layout */
 :root {
@@ -1724,16 +1825,16 @@ body.loading .hero * {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
+    gap: 0.35rem;
     margin: -1.5rem auto 3rem;
     color: var(--accent-1);
     font-family: var(--font-quote);
     font-style: italic;
-    font-weight: 600;
+    font-weight: 500;
     font-size: 1.6rem;
-    line-height: 1;
-    letter-spacing: 0.04em;
-    word-spacing: 0.15em;
+    line-height: 1.4;
+    letter-spacing: normal;
+    word-spacing: normal;
     text-align: center;
 }
 
@@ -2198,7 +2299,7 @@ button, input, textarea, select {
 }
 
 .cert-id .swap:nth-child(2) > span {
-    color: var(--primary-bg);
+    color: var(--on-accent);
 }
 
 .cert-id .footer-link:hover .swap {
@@ -2414,4 +2515,21 @@ button, input, textarea, select {
 @media (max-width: 340px) {
     .resume-list.two-col li,
     .resume .dot-skill-list li { font-size: 0.875rem; }
+}
+
+/* every contact icon sits in the same square, so the gaps and centres match */
+.contact-link {
+    display: flex;
+}
+
+.contact-link .icon {
+    width: 1em;
+    height: 1em;
+}
+
+/* four contact icons stay on one line on a small phone */
+@media (max-width: 420px) {
+    .contact-icons {
+        gap: 2rem;
+    }
 }

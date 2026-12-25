@@ -10,3 +10,16 @@ Desktop.ini
 
 # Local source images, not part of the site
 _originals/
+
+# Downloaded CAD models (large, and not ours to republish) and build tools' packages
+src/Models/
+tools/**/node_modules/
+# full-size original of the colour hero photo (13 MB); the site uses src/colour_2.webp
+src/dp tra c 3.png
+# double-click helper for this computer only
+Open website.bat
+Open on phone.bat
+
+
+# Hallmark audit records
+.hallmark/

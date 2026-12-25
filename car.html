@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula One car in 3D | Sasanga Athuraliya</title>
+    <meta name="description" content="An interactive 3D view of a Formula One car. Turn it, zoom in and look at it from the front, side, rear, top or underneath.">
+    <link rel="canonical" href="https://sasangaathuraliya.github.io/Portfolio/car.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sasanga Athuraliya">
+    <meta property="og:title" content="Formula One car in 3D">
+    <meta property="og:description" content="An interactive 3D view of a Formula One car. Turn it, zoom in and look at it from the front, side, rear, top or underneath.">
+    <meta property="og:url" content="https://sasangaathuraliya.github.io/Portfolio/car.html">
+    <meta property="og:image" content="https://sasangaathuraliya.github.io/Portfolio/car/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/png" href="Media/favicon.png">
+    <link rel="preload" href="Media/font/SKODANext-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="Media/font/stylesheet.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="car/viewer.css">
+</head>
+<body>
+    <main class="car-page">
+        <a class="car-back" href="index.html#about-me">Back to portfolio</a>
+        <h1 class="car-title">Formula One car in 3D</h1>
+        <p class="car-hint">
+            <span class="hint-mouse">Drag to turn. Scroll to zoom. Right or middle button drag to move.</span>
+            <span class="hint-touch">One finger turns. Two fingers move and zoom.</span>
+        </p>
+
+        <div class="car-models" id="models" role="group" aria-label="Which car" hidden>
+            <button type="button" data-car="2026" aria-pressed="true">2026</button>
+            <button type="button" data-car="2023" aria-pressed="false">2023</button>
+            <button type="button" data-car="2022" aria-pressed="false">2022</button>
+        </div>
+
+        <div class="car-stage" id="stage">
+            <img class="car-poster" src="car/poster-2026.webp" width="1600" height="900" alt="Blue and black 2026 Formula One car seen from the front left">
+            <p class="car-status" id="status" role="status">Loading the car…</p>
+        </div>
+
+        <div class="car-views" id="views" role="group" aria-label="Camera angle" hidden>
+            <button type="button" data-view="angle" aria-pressed="true">Angled</button>
+            <button type="button" data-view="front" aria-pressed="false">Front</button>
+            <button type="button" data-view="side" aria-pressed="false">Side</button>
+            <button type="button" data-view="rear" aria-pressed="false">Rear</button>
+            <button type="button" data-view="top" aria-pressed="false">Top</button>
+            <button type="button" data-view="under" aria-pressed="false">Underside</button>
+        </div>
+
+        <noscript><p class="car-credit">The 3D view needs JavaScript. The picture above shows the car.</p></noscript>
+        <p class="car-credit" data-credit="2026">Based on <a href="https://sketchfab.com/3d-models/f1-2026-cad-concept-ea3bde709b1e4dc9b0ec8557d106ed42" target="_blank" rel="noopener">F1 2026 cad concept</a> by <a href="https://sketchfab.com/Qvist_Designs" target="_blank" rel="noopener">Qvist_designs</a>. <a href="car/credits.txt" target="_blank" rel="noopener">Credits</a></p>
+        <p class="car-credit" data-credit="2023" hidden>Based on F1 2023 Model by Juan Chavez (IngenioJC), from the GrabCAD community. <a href="car/credits.txt" target="_blank" rel="noopener">Credits</a></p>
+        <p class="car-credit" data-credit="2022" hidden>3D model from the GrabCAD community.</p>
+    </main>
+
+    <noscript><style>.car-status { display: none; }</style></noscript>
+    <script>
+        // Inside the side panel of the main page there is no "Back to portfolio" link
+        if (new URLSearchParams(location.search).has('panel')) document.documentElement.classList.add('in-panel');
+
+        // Browsers block 3D files when a page is opened by double-clicking it
+        if (location.protocol === 'file:') {
+            document.getElementById('status').textContent = 'Open this page through a web server to see the 3D view.';
+        }
+    </script>
+    <script type="module" src="car/viewer.js"></script>
+    <script src="theme.js" defer></script>
+</body>
+</html>
