@@ -115,6 +115,35 @@
     }
 }
 
+/* On a phone the page is exactly one screen: nothing to scroll, and the car area takes what is left */
+@media (max-width: 600px), (pointer: coarse) and (max-height: 500px) {
+    .car-page {
+        height: 100vh;
+        height: 100svh;
+        max-height: none;
+        padding-bottom: 0.75rem;
+        overflow: hidden;
+    }
+
+    .car-page > * {
+        flex-shrink: 0;
+    }
+
+    .car-page > .car-stage {
+        flex: 1 1 0;
+        height: auto;
+        min-height: 0;
+    }
+}
+
+/* A phone held sideways: the height goes to the car */
+@media (pointer: coarse) and (max-height: 500px) {
+    .car-title,
+    .car-hint {
+        display: none;
+    }
+}
+
 .car-stage canvas,
 .car-poster {
     position: absolute;

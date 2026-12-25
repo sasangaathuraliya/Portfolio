@@ -164,6 +164,14 @@
         pointer-events: none;
     }
 }
+/* On a phone, a finger on the pop-up must not scroll the page behind it */
+@media (max-width: 600px), (pointer: coarse) {
+    html:has(.f1-panel.is-open) {
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+}
+
 .f1-sheet iframe {
     display: block;
     width: 100%;

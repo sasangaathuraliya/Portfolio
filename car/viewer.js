@@ -182,6 +182,15 @@ function start() {
         press(null);
     });
 
+    // fingers cover more of a small screen than a mouse does, so they turn, zoom and move more gently
+    canvas.addEventListener('pointerdown', ({ pointerType }) => {
+        const touch = pointerType === 'touch';
+        // a swipe right across the car turns it the same amount (144°) on every screen
+        controls.rotateSpeed = touch ? 0.4 * canvas.clientHeight / canvas.clientWidth : 1;
+        controls.zoomSpeed = touch ? 0.5 : 1;
+        controls.panSpeed = touch ? 0.6 : 1;
+    }, { capture: true });
+
     // stop the middle button from starting the browser's auto-scroll
     canvas.addEventListener('mousedown', (event) => { if (event.button === 1) event.preventDefault(); });
 
