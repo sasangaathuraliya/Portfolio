@@ -45,20 +45,27 @@
     <link rel="icon" type="image/png" href="Media/SA.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <!-- Google Font loads without blocking first paint (display=swap), stylesheet is applied once it arrives -->
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet"></noscript>
     <link rel="preload" href="Media/font/SKODANext-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="Media/font/SKODANext-Bold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="src/bw_2.png" as="image" fetchpriority="high">
+    <link rel="preload" href="src/bw_2.webp" as="image" fetchpriority="high">
     <link rel="stylesheet" href="Media/font/stylesheet.css">
     <link rel="stylesheet" href="styles.css">
-    <!-- Icon font stylesheet no longer blocks first paint; the loading screen covers the page until it has arrived -->
-    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" /></noscript>
 </head>
 <body class="loading">
+    <!-- Icons: Font Awesome Free 6.4.2 by Fonticons, Inc., CC BY 4.0, https://fontawesome.com/license/free -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <path id="i-chevron-left" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/>
+            <path id="i-chevron-right" d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/>
+            <path id="i-envelope" d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/>
+            <path id="i-linkedin" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/>
+            <path id="i-instagram" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
+            <path id="i-close" d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/>
+        </defs>
+    </svg>
     <!-- Loading screen -->
     <div id="page-loader" class="loader-overlay">
         <div class="loader">
@@ -102,7 +109,7 @@
             <div class="container">
                 <div class="hero-layout">
                     <div class="hero-image">
-                        <img src="src/bw_2.png" alt="Sasanga Athuraliya" class="hero-photo" fetchpriority="high" decoding="async">
+                        <img src="src/bw_2.webp" alt="Sasanga Athuraliya" class="hero-photo" fetchpriority="high" decoding="async">
                     </div>
                     <div class="hero-content">
                         <h1 class="hero-title" aria-label="Hi, I'm Sasanga Athuraliya"><span class="title-line">Hi, I'm</span><span class="title-line">Sasanga Athuraliya</span></h1>
@@ -833,13 +840,13 @@
 
                 <div class="project-pagination">
                     <button class="pagination-arrow left" aria-label="Previous projects" type="button">
-                        <i class="fa-solid fa-chevron-left"></i>
+                        <svg class="icon" viewBox="0 0 320 512" aria-hidden="true"><use href="#i-chevron-left"/></svg>
                     </button>
                     <span class="pagination-dot active"></span>
                     <span class="pagination-dot"></span>
                     <span class="pagination-dot"></span>
                     <button class="pagination-arrow right" aria-label="Next projects" type="button">
-                        <i class="fa-solid fa-chevron-right"></i>
+                        <svg class="icon" viewBox="0 0 320 512" aria-hidden="true"><use href="#i-chevron-right"/></svg>
                     </button>
                 </div>
             </div>
@@ -850,9 +857,9 @@
             <div class="container">
                 <h2 class="section-title">Get In Touch</h2>
                 <div class="contact-icons">
-                    <a href="mailto:sasangadevmin@gmail.com" class="contact-link" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-                    <a href="https://www.linkedin.com/in/sasanga-athuraliya/" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://www.instagram.com/sasanga_athuraliya/?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D#" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="mailto:sasangadevmin@gmail.com" class="contact-link" aria-label="Email"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-envelope"/></svg></a>
+                    <a href="https://www.linkedin.com/in/sasanga-athuraliya/" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+                    <a href="https://www.instagram.com/sasanga_athuraliya/?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D#" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="#i-instagram"/></svg></a>
                 </div>
             </div>
         </section>
@@ -878,7 +885,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('biomorphicChassisModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Biomorphic Generative Design & Lattice-Integrated Formula Student Chassis</h2>
                 <p class="modal-subtitle">Individual Research Project | Jan - Aug 2026 | Best Dissertation Award, Batch 05</p>
@@ -961,7 +968,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('phoneSimModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">PhoneSim: Smartphone-Integrated Driving Simulation Controller</h2>
                 <p class="modal-subtitle">Final Year Group Project | Engineering Director | Multi-disciplinary System Integration</p>
@@ -1048,7 +1055,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('automotiveLabModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Automotive Laboratory Rack</h2>
                 <p class="modal-subtitle">Structural Design & Load Bearing Analysis</p>
@@ -1089,7 +1096,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('dashboardPanelModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Dashboard Panel for Engine Test Bench</h2>
                 <p class="modal-subtitle">Interface Design & Control Systems</p>
@@ -1127,7 +1134,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('engineTestBenchModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Engine Test Bench Sample Design</h2>
                 <p class="modal-subtitle">Testing Equipment & Performance Analysis</p>
@@ -1165,7 +1172,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('sinkTubModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Sink & Tub with Cupboard</h2>
                 <p class="modal-subtitle">Ergonomic Design & Space Planning</p>
@@ -1217,7 +1224,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('pulleySystemModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Pulley for Gear Mechanism System</h2>
                 <p class="modal-subtitle">Mechanical Design & Power Transmission</p>
@@ -1253,7 +1260,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('sinhalaLettersModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Sinhala Letter Cake Cutters for 3D Printing & Laser Cutting</h2>
                 <p class="modal-subtitle">Precision Design & Manufacturing</p>
@@ -1315,7 +1322,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('tableStandModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Multifunctional Table Decoration Stand for Branding & Information Display</h2>
                 <p class="modal-subtitle">Aesthetic Design & Modular Assembly</p>
@@ -1352,7 +1359,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('tracRideEnclosureModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Enclosure for Control Unit</h2>
                 <p class="modal-subtitle">Protective Design & Weather Resistance</p>
@@ -1389,7 +1396,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('tunnelDesignModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Tunnel Design for Sucking Mechanism</h2>
                 <p class="modal-subtitle">Fluid Dynamics & Industrial Design</p>
@@ -1428,7 +1435,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('thermalCollectorModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Thermal Collector for Heat Dissipation Analysis</h2>
                 <p class="modal-subtitle">Thermal Analysis & Energy Systems</p>
@@ -1472,7 +1479,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('airDuctModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Air Duct Design for Electric Tray Dryer</h2>
                 <p class="modal-subtitle">Aerodynamic Design & Thermal Management</p>
@@ -1514,7 +1521,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('enclosureModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Enclosure Design for IoT Indoor Air Quality Monitoring System</h2>
                 <p class="modal-subtitle">Enclosure Design | IoT Air Quality Monitoring</p>
@@ -1562,7 +1569,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('f1CarModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">F1 Car for Simulation Purposes</h2>
                 <p class="modal-subtitle">Aerodynamic Design & Simulation Analysis</p>
@@ -1630,7 +1637,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('inlineEngineModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Inline Four Cylinder Engine Sample Design</h2>
                 <p class="modal-subtitle">Engine Design & Assembly Analysis</p>
@@ -1670,7 +1677,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('plasticBoatModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Plastic Extractor Boat</h2>
                 <p class="modal-subtitle">Marine Design & Environmental Engineering</p>
@@ -1742,7 +1749,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('athwalaModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Athwala</h2>
             </div>
@@ -1771,7 +1778,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('ecoGenesisModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">EcoGenesis</h2>
             </div>
@@ -1800,7 +1807,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('numinousModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">නියුmiனொ (Numinous)</h2>
             </div>
@@ -1838,7 +1845,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('starSeekersModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Star Seekers</h2>
             </div>
@@ -1877,7 +1884,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close-btn" aria-label="Close" onclick="closeProjectModal('shockWheelModal')">
-                    <i class="fas fa-times"></i>
+                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <h2 class="modal-title">Shock Spoke Wheel Mechanism</h2>
                 <p class="modal-subtitle">Suspension Design & Shock Absorption</p>
@@ -1934,16 +1941,16 @@
     <div class="image-viewer-overlay" id="imageViewer">
         <div class="image-viewer-content">
             <button class="image-viewer-close" aria-label="Close image" onclick="closeImageViewer()">
-                <i class="fas fa-times"></i>
+                <svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><use href="#i-close"/></svg>
             </button>
             <img id="viewerImage" src="" alt="Full size image" loading="lazy" decoding="async">
             <div class="image-viewer-controls">
                 <button class="viewer-btn" aria-label="Previous image" onclick="previousImage()">
-                    <i class="fas fa-chevron-left"></i>
+                    <svg class="icon" viewBox="0 0 320 512" aria-hidden="true"><use href="#i-chevron-left"/></svg>
                 </button>
                 <span class="image-counter" id="imageCounter">1 / 1</span>
                 <button class="viewer-btn" aria-label="Next image" onclick="nextImage()">
-                    <i class="fas fa-chevron-right"></i>
+                    <svg class="icon" viewBox="0 0 320 512" aria-hidden="true"><use href="#i-chevron-right"/></svg>
                 </button>
             </div>
         </div>
