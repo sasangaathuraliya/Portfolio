@@ -415,6 +415,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.modal-overlay, .image-viewer-overlay').forEach(overlay => {
         overlay.setAttribute('role', 'dialog');
         overlay.setAttribute('aria-modal', 'true');
+        // The close button sits directly in the scrolling box, so CSS can keep it in view
+        const closeButton = overlay.querySelector('.close-btn');
+        if (closeButton) overlay.querySelector('.modal-content').prepend(closeButton);
         const title = overlay.querySelector('.modal-title');
         if (title) {
             title.id = overlay.id + 'Title';
@@ -428,6 +431,28 @@ document.addEventListener('DOMContentLoaded', () => {
 // The element to return focus to when each dialog closes
 let modalOpener = null;
 let viewerOpener = null;
+
+// Each open pop-up adds a history step, so the phone's Back button closes it
+// instead of leaving the site
+let backPending = false;
+
+// True when going back will do the closing (popstate below then closes it)
+function closeByGoingBack(layer) {
+    if (!history.state || history.state.layer !== layer) return false;
+    if (!backPending) {
+        backPending = true;
+        history.back();
+    }
+    return true;
+}
+
+window.addEventListener('popstate', () => {
+    backPending = false;
+    const viewer = document.getElementById('imageViewer');
+    const modal = document.querySelector('.modal-overlay.show');
+    if (viewer && viewer.classList.contains('show')) closeImageViewer();
+    else if (modal) closeProjectModal(modal.id);
+});
 
 // Tab stays inside whichever dialog is on top
 document.addEventListener('keydown', (e) => {
@@ -454,6 +479,7 @@ function openProjectModal(projectType) {
     const modal = document.getElementById(modalId);
     if (modal) {
         modalOpener = document.activeElement;
+        if (!modal.classList.contains('show')) history.pushState({ layer: 'modal' }, '');
         modal.classList.add('show');
         document.body.style.overflow = 'hidden';
         modal.querySelector('.close-btn').focus({ preventScroll: true });
@@ -463,6 +489,7 @@ function openProjectModal(projectType) {
 function closeProjectModal(modalId) {
     const modal = document.getElementById(modalId);
     if (modal) {
+        if (closeByGoingBack('modal')) return;
         modal.classList.remove('show');
         document.body.style.overflow = '';
         if (modalOpener) modalOpener.focus({ preventScroll: true });
@@ -673,6 +700,7 @@ function openImageViewer(element, imageSetName) {
     viewerImg.src = currentImageSet[currentImageIndex];
     counter.textContent = `${currentImageIndex + 1} / ${currentImageSet.length}`;
     viewerOpener = document.activeElement;
+    if (!viewer.classList.contains('show')) history.pushState({ layer: 'viewer' }, '');
     viewer.classList.add('show');
     viewer.querySelector('.image-viewer-close').focus({ preventScroll: true });
 }
@@ -680,6 +708,7 @@ function openImageViewer(element, imageSetName) {
 function closeImageViewer() {
     const viewer = document.getElementById('imageViewer');
     if (!viewer.classList.contains('show')) return;
+    if (closeByGoingBack('viewer')) return;
     viewer.classList.remove('show');
     if (viewerOpener) viewerOpener.focus({ preventScroll: true });
 }
@@ -991,6 +1020,11 @@ function fitCardText() {
         if (card.style.display === 'none') return;
         const p = card.querySelector('.project-content p');
         if (!p) return;
+        // one card per row (phones): the stylesheet sets the length, no height to fill
+        if (window.matchMedia('(max-width: 768px)').matches) {
+            p.style.cssText = '';
+            return;
+        }
         p.style.flex = '1 1 0';
         p.style.height = 'auto';
         const lineHeight = parseFloat(getComputedStyle(p).lineHeight);
@@ -1005,3 +1039,13 @@ function fitCardText() {
 window.addEventListener('load', fitCardText);
 window.addEventListener('resize', fitCardText);
 
+// Many computers have no mail app set up, so mailto: does nothing there.
+// With a mouse or trackpad, open a new Gmail message instead; phones keep mailto:.
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+        const address = link.getAttribute('href').slice('mailto:'.length);
+        link.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(address);
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+    });
+}

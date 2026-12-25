@@ -826,7 +826,7 @@ svg {
     }
 
     .hero-photo {
-        width: 300px;
+        width: 360px;
     }
 
     .hero-title {
@@ -847,12 +847,25 @@ svg {
         --cols: 1;
     }
 
+    /* one card per row: nothing to line up with, so no reserved heights */
+    .project-card,
+    .project-content h3,
+    .project-tools {
+        min-height: 0;
+    }
+
+    .project-content p {
+        flex: none;
+        -webkit-line-clamp: 5;
+        line-clamp: 5;
+    }
+
 
 }
 
 @media (max-width: 480px) {
     .hero-photo {
-        width: 250px;
+        width: 312px;
     }
 
     .hero-title {
@@ -1052,10 +1065,13 @@ svg {
 }
 
 .close-btn {
-    position: absolute;
+    /* stays at the top right while the pop-up scrolls; the negative margin keeps
+       it from pushing the heading down */
+    position: sticky;
+    z-index: 5;
+    margin: 1rem 1rem -3.5rem auto;
     top: 1rem;
-    right: 1rem;
-    background: none;
+    background: var(--primary-bg);
     border: none;
     color: var(--primary-text);
     font-size: 1.5rem;
@@ -1664,6 +1680,11 @@ body.loading .hero * {
         --logo-gap: 0.9rem;
     }
 
+    /* the date drops under the title on phones: start it where the title starts */
+    .resume-entry-head:has(.has-logo) .resume-date {
+        padding-left: calc(var(--logo-size) + var(--logo-gap));
+    }
+
     /* full-width description on phones: an indent would squeeze the text */
     .resume-entry:has(.has-logo) .resume-desc {
         margin-left: 0;
@@ -1755,6 +1776,8 @@ body.loading .hero * {
     color: var(--primary-text);
     font-size: 1.125rem;
     line-height: 1.85;
+    text-align: justify;
+    hyphens: auto;
 }
 
 .aboutme-images {
