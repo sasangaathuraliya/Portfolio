@@ -18,7 +18,7 @@
     box-shadow: 0 20px 40px var(--black-a60);
     translate: calc(100% + 2rem) 0;
     visibility: hidden;
-    transition: translate 0.5s cubic-bezier(0.2, 0.9, 0.25, 1), visibility 0.5s;
+    transition: translate 0.3s cubic-bezier(0.2, 0.9, 0.25, 1), visibility 0.3s;
 }
 
 .f1-prompt.is-open {
@@ -78,7 +78,7 @@
     border-radius: 22px 0 0 22px;
     translate: 100% 0;
     visibility: hidden;
-    transition: translate 0.4s ease, visibility 0.4s;
+    transition: translate 0.3s ease, visibility 0.3s;
 }
 
 .f1-tab.is-open {
@@ -93,7 +93,7 @@
     inset: 0;
     z-index: 2500;
     visibility: hidden;
-    transition: visibility 0.4s;
+    transition: visibility 0.3s;
 }
 
 .f1-panel::before {
@@ -102,7 +102,7 @@
     inset: 0;
     background: var(--black-a80);
     opacity: 0;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.3s ease;
 }
 
 .f1-sheet {
@@ -114,7 +114,7 @@
     background: var(--primary-bg);
     border-left: 1px solid var(--accent-1);
     translate: 100% 0;
-    transition: translate 0.4s cubic-bezier(0.2, 0.9, 0.25, 1);
+    transition: translate 0.3s cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 
 .f1-size,
@@ -286,4 +286,11 @@
 /* Buttons pull gently towards the mouse */
 .fx-magnet {
     transition: translate 0.2s ease-out, transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Buttons give a little when pressed */
+@media (prefers-reduced-motion: no-preference) {
+    .f1-size:active {
+        scale: 0.96;
+    }
 }

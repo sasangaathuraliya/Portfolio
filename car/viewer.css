@@ -246,3 +246,11 @@
         transition: none;
     }
 }
+
+/* Buttons give a little when pressed */
+@media (prefers-reduced-motion: no-preference) {
+    .car-views button:active,
+    .car-models button:active {
+        scale: 0.96;
+    }
+}
