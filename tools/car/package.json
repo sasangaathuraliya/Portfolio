@@ -1,0 +1,20 @@
+{
+  "name": "car-model-build",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs && node build-2023.mjs && node build-2026.mjs",
+    "vendor": "esbuild three-entry.js --bundle --format=esm --minify --legal-comments=inline --outfile=../../car/vendor/three.bundle.js"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4",
+    "@gltf-transform/extensions": "^4",
+    "@gltf-transform/functions": "^4",
+    "meshoptimizer": "^0.22",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "occt-import-js": "^0.0.23"
+  }
+}

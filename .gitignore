@@ -1,0 +1,59 @@
+# Editor / tooling config (local to one machine, not part of the site)
+.claude/
+.vscode/
+
+# OS cruft
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Local source images, not part of the site
+_originals/
+
+# Downloaded CAD models (large, and not ours to republish) and build tools' packages
+src/Models/
+tools/**/node_modules/
+# full-size original of the colour hero photo (13 MB); the site uses src/colour_2.webp
+src/dp tra c 3.png
+# double-click helper for this computer only
+Open website.bat
+Open on phone.bat
+
+
+# Hallmark audit records
+.hallmark/
+
+# Working notes, and files the website never uses: kept on this computer, not published
+plans/
+*.docx
+/Media/SA.png
+/Media/font/demo.html
+/src/About me/20231102_191435.jpg
+/src/About me/FB_IMG_1746626368528.jpg
+/src/About me/FB_IMG_1769925965011.jpg
+/src/About me/IMG-20260103-WA0088.jpg
+/src/About me/IMG_6314.jpg
+/src/About me/NNJ08800.jpg
+/src/Awards/ICSBE-2026-1.png
+/src/Awards/ICSBE-2026-logo.png
+/src/Awards/Logo(1).png
+/src/Projects/Academic Projects/F1 Car for Simulation Purposes/Sasanga Athuraliya.pdf
+/src/Projects/Academic Projects/Inline Four Cylinder Engine Sample Design/Assem1 Inline Four Cylinder Engine.pdf
+/src/Projects/Client Projects/Thermal Collector/Assem1.pdf
+/src/Projects/Non Academics Projects/6th Installation/382221384_254293724278175_1238885533545956050_n.jpg
+/src/Projects/Non Academics Projects/6th Installation/383339287_254319324275615_7933938150377783680_n.jpg
+/src/Projects/Non Academics Projects/6th Installation/384104006_254315140942700_5405789365896445421_n.jpg
+/src/Projects/Non Academics Projects/Careerwiz/492129790_668484982595123_7174742610670139041_n.jpg
+/src/Projects/Non Academics Projects/Careerwiz/492129809_668486792594942_9195560021612452708_n.jpg
+/src/Projects/Non Academics Projects/Careerwiz/492200122_668487699261518_7046897581766506845_n.jpg
+/src/Projects/Non Academics Projects/Oceanus 2.0 & 3.0/1691783191252.jpg
+/src/Projects/Non Academics Projects/Padura'25/FB_IMG_1749448299788.jpg
+/src/Projects/Non Academics Projects/Randoli/FB_IMG_1724328298492.jpg
+/src/Projects/Non Academics Projects/Randoli/FB_IMG_1724328309144.jpg
+/src/Volunteer/CMSC/FB_IMG_1726972886684.jpg
+/src/Volunteer/CMSC/FIA APMC 2025/17.png
+/src/Volunteer/CMSC/FIA APMC 2025/18.png
+/src/Volunteer/CMSC/FIA APMC 2025/19.png
+/src/bw_2.webp
+/src/car.png

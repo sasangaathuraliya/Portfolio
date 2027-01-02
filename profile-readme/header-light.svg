@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="120" viewBox="0 0 800 120" role="img" aria-label="Sasanga Athuraliya, Automotive Engineer">
+<style>
+text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; }
+.type { transform-origin: 80px 0; animation: type 1.6s steps(18) 0.3s both; }
+.band { animation: shimmer 2.45s cubic-bezier(.4,0,.2,1) 2s infinite both; }
+.sub { animation: rise .7s ease 2s both; }
+@keyframes type { from { transform: scaleX(0); } }
+@keyframes shimmer { from { transform: translateX(-200px); } 60%, to { transform: translateX(800px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .type, .sub { animation: none; } .band { display: none; } }
+</style>
+<defs>
+<clipPath id="name"><text x="400" y="66" font-size="58" font-weight="700" textLength="640" lengthAdjust="spacingAndGlyphs">SASANGA ATHURALIYA</text></clipPath>
+<clipPath id="typed"><rect class="type" x="80" y="0" width="640" height="90"/></clipPath>
+<linearGradient id="shine"><stop offset="0" stop-color="#5289AD" stop-opacity="0"/><stop offset=".3" stop-color="#5289AD"/><stop offset=".5" stop-color="#3F5763"/><stop offset=".7" stop-color="#5289AD"/><stop offset="1" stop-color="#5289AD" stop-opacity="0"/></linearGradient>
+</defs>
+<g clip-path="url(#typed)"><g clip-path="url(#name)">
+<rect x="0" y="0" width="800" height="90" fill="#111111"/>
+<rect class="band" x="0" y="0" width="200" height="90" fill="url(#shine)"/>
+</g></g>
+<text class="sub" x="400" y="105" font-size="24" fill="#5289AD">Automotive Engineer</text>
+</svg>

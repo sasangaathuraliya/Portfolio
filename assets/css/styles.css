@@ -1,0 +1,2738 @@
+/* CSS Variables for Color Palette */
+:root {
+    --primary-bg: #000000;
+    --primary-text: #F4FCFB;
+    --accent-1: #5289AD;
+    --accent-2: #ACBCBF;
+    --highlight: #ACBCBF;
+    --muted: #698696;
+    --muted-on-card: #728F9F; /* 4.5:1 or better on project cards */
+    --card-bg: rgba(36, 60, 76, 0.5);
+    --shadow: rgba(0, 0, 0, 0.5);
+    /* lifts the floating buttons off the text behind them: a thin page-coloured ring, then a shadow */
+    --float-shadow: 0 0 0 2px var(--primary-bg), 0 6px 18px 2px var(--black-a60);
+
+    /* Layout system: every section measures itself from these tokens */
+    --shell-max: 1200px;                            /* the one content width, shared by every section */
+    --shell-gutter: clamp(1rem, 4vw, 2rem);         /* page gutter, shared by nav and content */
+    --nav-h: calc(1.7rem + clamp(1.5rem, 4vw, 2rem)); /* exact height of the fixed navbar */
+    /* Literal colours and fonts used below */
+    --white-a4: rgba(255, 255, 255, 0.04);
+    --black-a95: rgba(0, 0, 0, 0.95);
+    --accent-a10: rgba(82, 137, 173, 0.10);
+    --accent-a30: rgba(82, 137, 173, 0.3);
+    --c-698696: #698696;
+    --accent-a50: rgba(82, 137, 173, 0.5);
+    --silver-a20: rgba(172, 188, 191, 0.2);
+    --accent-a80: rgba(82, 137, 173, 0.8);
+    --silver-a40: rgba(172, 188, 191, 0.4);
+    --accent-a18: rgba(82, 137, 173, 0.18);
+    --black-a80: rgba(0, 0, 0, 0.8);
+    --black-a50: rgba(0, 0, 0, 0.5);
+    --black-a30: rgba(0, 0, 0, 0.3);
+    --black-a90: rgba(0, 0, 0, 0.9);
+    --c-243c4c: #243C4C;
+    --c-fff: #fff;
+    --black-a60: rgba(0, 0, 0, 0.6);
+    --c-20232e: #20232e;
+    --c-545b78: #545b78;
+    --c-121212: #121212;
+    --c-303030: #303030;
+    --c-212121: #212121;
+    --c-1c1c1c: #1c1c1c;
+    --c-262626: #262626;
+    --font-body: 'SKODA Next', Arial, sans-serif;
+    --font-quote: 'Lora', Georgia, serif;
+    --gold-1: #FACC15;
+    --gold-2: #CA8A04;
+    --bronze-1: #B45309;
+    --bronze-2: #92400E;
+    --on-gold: #1A1400;
+    --on-bronze: #FFFFFF;
+    --on-accent: #000000;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    background-color: var(--primary-bg);
+    background-image: linear-gradient(32deg, var(--white-a4) 30px, transparent);
+    background-size: 60px 60px;
+    background-position: -5px -5px;
+    color: var(--primary-text);
+    line-height: 1.6;
+    overflow-x: clip;
+}
+
+/* Page shell: <main> is the container - it sets the one width every section shares */
+.site-main {
+    display: block;
+    width: 100%;
+    max-width: var(--shell-max);
+    margin: 0 auto;
+    padding-left: max(var(--shell-gutter), env(safe-area-inset-left));
+    padding-right: max(var(--shell-gutter), env(safe-area-inset-right));
+}
+
+/* Inside the shell the inner wrappers are pass-through: main already set the measure.
+   Outside it (the footer) .container still carries its own width and gutter. */
+.site-main .container {
+    width: 100%;
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.container {
+    /* no width:100% on purpose - inside the flex hero that would widen the
+       layout past its designed measure */
+    max-width: var(--shell-max);
+    margin: 0 auto;
+    padding-left: max(var(--shell-gutter), env(safe-area-inset-left));
+    padding-right: max(var(--shell-gutter), env(safe-area-inset-right));
+}
+
+/* Anchor jumps stop clear of the fixed navbar */
+.site-main > section[id] {
+    scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+
+/* Nothing may outgrow its column */
+img,
+svg {
+    max-width: 100%;
+}
+
+/* Inline SVG icons: one em tall and coloured like the surrounding text */
+.icon {
+    display: block;
+    height: 1em;
+    width: auto;
+    fill: currentColor;
+}
+
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--black-a95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 0;
+    transition: background-color 0.3s ease;
+}
+
+.nav-container {
+    width: 100%;
+    max-width: var(--shell-max);
+    min-height: var(--nav-h);
+    margin: 0 auto;
+    padding-left: max(var(--shell-gutter), env(safe-area-inset-left));
+    padding-right: max(var(--shell-gutter), env(safe-area-inset-right));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+
+
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+    position: relative;
+}
+
+.nav-underline {
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-1);
+    pointer-events: none;
+}
+
+.nav-link {
+    color: var(--primary-text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease, opacity 0.4s ease;
+    position: relative;
+}
+
+.nav-link {
+    opacity: 0.6;
+}
+
+.nav-link.active {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .nav-link:hover {
+        color: var(--accent-1);
+        opacity: 0.9;
+    }
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh; /* fallback for browsers without svh */
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    /* Symmetric padding keeps the content centred exactly as before while clearing
+       the fixed navbar, and lets the hero grow instead of clipping on short screens */
+    padding: calc(var(--nav-h) + 1rem) 0;
+}
+
+@keyframes rotateCogwheel {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-photo {
+    /* definite width keeps the designed measure; max-width stops it
+       outgrowing its column on narrower screens */
+    width: 500px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 40%;
+    object-fit: cover;
+    border: 1px solid black;
+    box-shadow: 0 20px 40px var(--shadow);
+    transition: transform 0.3s ease;
+    animation: heroFade 1s ease-out 0.3s both;
+}
+
+@media (hover: hover) {
+    .hero-photo:hover {
+        transform: scale(1.05);
+    }
+}
+
+.hero-content {
+    text-align: left;
+    max-width: 600px;
+    animation: fadeInRight 1s ease-out 0.6s both;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: var(--primary-text);
+}
+
+.title-line {
+    display: block;
+    white-space: nowrap;
+    min-height: 1.2em;
+}
+
+/* Narrower than this the name cannot hold one line, so let it wrap rather than overflow */
+@media (max-width: 360px) {
+    .title-line {
+        white-space: normal;
+    }
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    color: var(--accent-1);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    max-width: 100%;
+}
+
+.btn-primary {
+    background: transparent;
+    color: var(--accent-1);
+    border: 2px solid var(--accent-1);
+}
+
+@media (hover: hover) {
+    .btn-primary:hover {
+        background: var(--accent-1);
+        color: var(--on-accent);
+        transform: translateY(-3px) scale(1.05);
+    }
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--accent-1);
+    border: 2px solid var(--accent-1);
+}
+
+@media (hover: hover) {
+    .btn-secondary:hover {
+        background: var(--accent-1);
+        color: var(--on-accent);
+        transform: translateY(-3px) scale(1.05);
+    }
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--primary-text);
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--accent-1);
+}
+
+/* About Section */
+.about {
+    padding: 8rem 0;
+    background: transparent;
+}
+
+
+
+/* Projects Section */
+.projects {
+    padding: 5rem 0;
+    background: transparent;
+}
+
+.project-filters {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 1rem 2.2rem;
+    font-size: 1.1rem;
+    background: transparent;
+    color: var(--accent-1);
+    border: 2px solid var(--accent-1);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    font-weight: 500;
+}
+
+.filter-btn.active {
+    background: var(--accent-1);
+    color: var(--on-accent);
+    border-color: var(--accent-1);
+    transform: translateY(-2px);
+}
+
+@media (hover: hover) {
+    .filter-btn:hover {
+        background: var(--accent-1);
+        color: var(--on-accent);
+        border-color: var(--accent-1);
+        transform: translateY(-2px);
+    }
+}
+
+.project-section-header {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.projects-category-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent-1);
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--accent-1);
+    letter-spacing: 0.05em;
+}
+
+.projects-grid {
+    /* the column count is the only thing the breakpoints change */
+    --cols: 4;
+    --grid-gap: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--grid-gap);
+    align-items: stretch;
+    margin-bottom: 2rem;
+    /* let the browser keep up/down scrolling while script.js reads left/right swipes */
+    touch-action: pan-y;
+}
+
+.project-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 400ms ease, filter 400ms ease, box-shadow 400ms ease;
+    border: 1px solid var(--accent-a10);
+    opacity: 0;
+    transform: translateY(30px);
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--grid-gap)) / var(--cols));
+    min-width: 0;
+    min-height: 720px;
+}
+
+.project-card.show {
+    opacity: 1;
+    transform: none;
+    animation: cardSlideIn 0.6s ease-out backwards;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Hover interaction (adapted from Uiverse.io by kamehame-ha): the hovered card grows */
+@media (hover: hover) {
+    .projects-grid .project-card.show:hover {
+        transform: scale(1.1);
+        box-shadow: 0 20px 40px var(--shadow);
+        z-index: 5;
+    }
+}
+
+.project-card[data-category="academic"] {
+    cursor: pointer;
+    position: relative;
+}
+
+.project-card[data-category="academic"]::after {
+    content: 'Click for details';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--accent-1);
+    color: var(--on-accent);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 1.0625rem;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+@media (hover: hover) {
+    .project-card[data-category="academic"]:hover::after {
+        opacity: 1;
+    }
+}
+
+.project-card[data-category="clients"] {
+    cursor: pointer;
+    position: relative;
+}
+
+.project-card[data-category="clients"]::after {
+    content: 'Client Project';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--accent-2);
+    color: var(--primary-bg);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 1.0625rem;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+@media (hover: hover) {
+    .project-card[data-category="clients"]:hover::after {
+        opacity: 1;
+    }
+}
+
+.project-card .project-image {
+    overflow: hidden;
+    height: 300px;
+
+}
+
+.project-card .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.project-content h3 {
+    color: var(--primary-text);
+    margin-bottom: 0.8rem;
+    font-size: 1.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.3;
+    min-height: 3.9em;
+}
+
+/* Short non-academic titles should sit right above their description */
+.project-card[data-category="non-academic"] .project-content h3 {
+    min-height: 0;
+}
+
+.project-content p {
+    color: var(--muted-on-card);
+    margin-bottom: 1rem;
+    flex: 1 1 0;
+    min-height: 0;
+    line-height: 1.55;
+    font-size: 1.0625rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.project-tools {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    min-height: 8rem;
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+.tool {
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: var(--accent-1);
+    color: var(--on-accent);
+    padding: 0.35rem 0.9rem;
+    border-radius: 15px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Contact Section */
+.contact {
+    padding: 3rem 0 4rem;
+    background: transparent;
+}
+
+.contact-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3rem;
+}
+
+.contact-link {
+    font-size: 3rem;
+    color: var(--accent-1);
+    text-decoration: none;
+    line-height: 1;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) {
+    .contact-link:hover {
+        color: var(--primary-text);
+        transform: translateY(-4px) scale(1.1);
+    }
+}
+
+/* Footer */
+.footer {
+    background: var(--primary-bg);
+    padding: 2rem 0;
+    text-align: center;
+    border-top: 2px solid var(--accent-a30);
+    position: relative;
+}
+
+.footer p {
+    color: var(--muted);
+}
+
+.footer-link {
+    color: var(--accent-1);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+    .footer-link:hover {
+        color: var(--primary-text);
+        text-decoration: underline;
+    }
+}
+
+.back-to-top {
+    position: fixed;
+    box-shadow: var(--float-shadow);
+    bottom: calc(2rem + env(safe-area-inset-bottom));
+    right: calc(2rem + env(safe-area-inset-right));
+    width: 50px;
+    height: 50px;
+    background: var(--accent-1);
+    border: none;
+    border-radius: 50%;
+    color: var(--on-accent);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-to-top.show {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* a finger leaves hover stuck, so only a mouse gets it */
+@media (hover: hover) {
+    .back-to-top:hover {
+        background: var(--c-698696);
+        transform: translateY(-3px) scale(1.1);
+    }
+}
+
+.back-to-top svg {
+    width: 20px;
+    height: 20px;
+}
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: 0 0 20px var(--accent-a50), 0 0 40px var(--silver-a20);
+    }
+    50% {
+        box-shadow: 0 0 30px var(--accent-a80), 0 0 60px var(--silver-a40);
+    }
+}
+
+@keyframes accentGlow {
+    0%, 100% {
+        text-shadow: 0 0 10px var(--accent-a50);
+    }
+    50% {
+        text-shadow: 0 0 20px var(--accent-a80);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .projects-grid {
+        --cols: 2;
+    }
+}
+
+@media (max-width: 1024px) {
+    .project-card.featured {
+        grid-column: span 1;
+    }
+
+
+}
+
+@media (max-width: 768px) {
+    /* The menu is a round button at the top left that drops a small card below it, with the
+       spring of 21st.dev's dropdown and action menus. The bar's blur is off here: it would hold the card inside the bar. */
+    .navbar {
+        backdrop-filter: none;
+        z-index: 1600;
+    }
+
+    .nav-container {
+        --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+        --spring: linear(0, 0.067, 0.226, 0.423, 0.619, 0.791, 0.926, 1.02, 1.077, 1.104, 1.108, 1.097, 1.078, 1.056, 1.035, 1.018, 1.004, 0.996, 0.99, 0.988, 0.989, 0.99, 0.992, 0.995, 1);
+        justify-content: flex-end;
+    }
+
+    .nav-underline {
+        display: none;
+    }
+
+    /* the button sits in the bar, level with the theme switch */
+    .hamburger {
+        margin-right: auto;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: var(--nav-h);
+        left: calc(var(--shell-gutter) + env(safe-area-inset-left));
+        transform-origin: top left;
+        width: 200px;
+        max-height: calc(100vh - var(--nav-h) - 1rem);
+        max-height: calc(100svh - var(--nav-h) - 1rem);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.4rem 0;
+        /* the spring takes the rows a little past their place: never scroll sideways for that */
+        overflow: hidden auto;
+        overscroll-behavior: contain;
+        background: var(--black-a95);
+        border: 1px solid var(--accent-1);
+        border-radius: 24px;
+        box-shadow: 0 16px 32px var(--black-a60);
+        opacity: 0;
+        translate: -10px -10px;
+        filter: blur(10px);
+        /* a closed menu must not be reachable with Tab */
+        visibility: hidden;
+        transition: opacity 0.18s ease, translate 0.18s ease, filter 0.18s ease, visibility 0s 0.18s;
+    }
+
+    .nav-menu.active {
+        opacity: 1;
+        translate: 0 0;
+        filter: blur(0);
+        visibility: visible;
+        transition: opacity 0.25s ease 0.05s, translate 0.4s var(--spring) 0.05s, filter 0.25s ease 0.05s;
+    }
+
+    .nav-menu .nav-link {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        font-size: 1rem;
+        opacity: 1;
+        /* also beats the hover colour, which a finger leaves behind on the row under it */
+        color: var(--primary-text);
+        translate: -20px 0;
+        transition: translate 0.18s ease, scale 0.12s ease, color 0.3s ease;
+    }
+
+    .nav-menu.active .nav-link {
+        translate: 0 0;
+        transition: translate 0.4s var(--spring), scale 0.12s ease, color 0.3s ease;
+    }
+
+    .nav-menu.active .nav-link.active {
+        color: var(--accent-1);
+    }
+
+    /* one after another, starting next to the button */
+    .nav-menu.active > :nth-child(1) { transition-delay: 0.05s, 0s, 0s, 0s; }
+    .nav-menu.active > :nth-child(2) { transition-delay: 0.09s, 0s, 0s, 0s; }
+    .nav-menu.active > :nth-child(3) { transition-delay: 0.13s, 0s, 0s, 0s; }
+    .nav-menu.active > :nth-child(4) { transition-delay: 0.17s, 0s, 0s, 0s; }
+    .nav-menu.active > :nth-child(5) { transition-delay: 0.21s, 0s, 0s, 0s; }
+
+    /* the same round bubble as the back-to-top button */
+    /* drawn like the theme switch across from it: same height, fill, line and thin icon */
+    .hamburger {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 32px;
+        padding: 0;
+        color: var(--toggle-on);
+        background: var(--toggle-bg);
+        border: 1px solid var(--toggle-line);
+        border-radius: 999px;
+        transition: scale 0.12s ease;
+    }
+
+    /* a bigger area to tap than what is drawn */
+    .hamburger::after {
+        content: '';
+        position: absolute;
+        inset: -7px -3px;
+    }
+
+    .hamburger .menu-icon {
+        width: 18px;
+        height: 18px;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+    }
+
+    /* the three lines turn into an X while the menu is open */
+    .menu-icon line {
+        transform-origin: 12px 12px;
+        transition: transform 0.25s ease, opacity 0.15s ease;
+    }
+
+    .hamburger.active line:nth-child(1) { transform: rotate(45deg) translateY(6px); }
+    .hamburger.active line:nth-child(2) { opacity: 0; }
+    .hamburger.active line:nth-child(3) { transform: rotate(-45deg) translateY(-6px); }
+
+    .hamburger:active,
+    .nav-menu.active .nav-link:active {
+        scale: 0.96;
+    }
+
+    /* the menu and arrow icons are drawn the same way: same box, same 2px stroke, same 14px width */
+    .menu-icon,
+    .back-to-top svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .no-js .hamburger {
+        display: none;
+    }
+
+    .back-to-top {
+        right: calc(1rem + env(safe-area-inset-right));
+        bottom: calc(1rem + env(safe-area-inset-bottom));
+    }
+
+    /* room to scroll the last lines clear of the buttons */
+    .footer {
+        padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+    }
+
+    .hero-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-photo {
+        width: 360px;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .projects-grid {
+        --cols: 1;
+    }
+
+    /* one card per row: nothing to line up with, so no reserved heights */
+    .project-card,
+    .project-content h3,
+    .project-tools {
+        min-height: 0;
+    }
+
+    .project-content p {
+        flex: none;
+        -webkit-line-clamp: 5;
+        line-clamp: 5;
+    }
+
+
+}
+
+@media (max-width: 480px) {
+    .hero-photo {
+        width: 312px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+
+    .project-filters {
+        justify-content: center;
+    }
+
+    .filter-btn {
+        padding: 0.6rem 1rem;
+        font-size: 1rem;
+    }
+
+
+}
+
+.skill-block-img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(400px, 100%);
+    max-height: 400px;
+    margin: 50px auto;
+}
+
+
+
+
+/* Utility Classes */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide-in-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.slide-in-left.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.slide-in-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.slide-in-right.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.pagination-arrow {
+    background: var(--card-bg);
+    border: 2px solid var(--accent-1);
+    color: var(--accent-1);
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin: 0 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+    box-shadow: 0 2px 8px 0 var(--accent-a10);
+}
+
+/* a finger leaves hover stuck, so only a mouse gets it */
+@media (hover: hover) {
+    .pagination-arrow:hover:not(:disabled) {
+        background: var(--accent-1);
+        color: var(--on-accent);
+        border-color: var(--highlight);
+        transform: scale(1.08);
+    }
+}
+
+.pagination-arrow:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--card-bg);
+    color: var(--muted);
+    border-color: var(--card-bg);
+}
+
+.project-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.pagination-dot {
+    padding: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    border: 2px solid var(--accent-1);
+    transition: background 0.3s, transform 0.2s, border-color 0.3s;
+    cursor: pointer;
+    box-shadow: 0 2px 8px 0 var(--accent-a10);
+}
+
+.pagination-dot.active {
+    background: var(--accent-1);
+    border-color: var(--highlight);
+    transform: scale(1.18);
+    box-shadow: 0 4px 16px 0 var(--accent-a18);
+}
+
+/* a finger leaves hover stuck, so only a mouse gets it */
+@media (hover: hover) {
+    .pagination-dot:hover {
+        background: var(--accent-2);
+        border-color: var(--accent-1);
+        transform: scale(1.08);
+    }
+}
+
+/* Academic Modal Styles */
+.modal-overlay {
+    --modal-pad: clamp(1rem, 4vw, 2rem);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: var(--modal-pad);
+    overflow-y: auto;
+    background: var(--black-a80);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: var(--primary-bg);
+    border: 2px solid var(--accent-1);
+    border-radius: 15px;
+    max-width: 900px;
+    width: 100%;
+    max-height: calc(100vh - 2 * var(--modal-pad));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    margin: auto;
+    position: relative;
+    transform: translateY(-50px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 20px 40px var(--black-a50);
+}
+
+.modal-overlay.show .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    padding: 2rem 2rem 1rem;
+    border-bottom: 1px solid var(--accent-1);
+    position: relative;
+}
+
+.modal-title {
+    color: var(--accent-1);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.modal-subtitle {
+    color: var(--muted);
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.close-btn {
+    /* stays at the top right while the pop-up scrolls; the negative margin keeps
+       it from pushing the heading down */
+    position: sticky;
+    z-index: 5;
+    margin: 1rem 1rem -3.5rem auto;
+    top: 1rem;
+    background: var(--primary-bg);
+    border: none;
+    color: var(--primary-text);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* a finger leaves hover stuck, so only a mouse gets it */
+@media (hover: hover) {
+    .close-btn:hover {
+        background: var(--accent-1);
+        color: var(--on-accent);
+    }
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.project-section {
+    margin-bottom: 2rem;
+}
+
+.section-heading {
+    color: var(--accent-1);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--accent-1);
+    padding-bottom: 0.5rem;
+}
+
+.project-description {
+    color: var(--primary-text);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.project-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.project-image {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px var(--black-a30);
+    transition: transform 0.3s ease;
+}
+
+@media (hover: hover) {
+    .project-image:hover {
+        transform: translateY(-5px);
+    }
+}
+
+.project-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.skills-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.skill-category {
+    background: var(--card-bg);
+    border: 1px solid var(--accent-1);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+@media (hover: hover) {
+    .skill-category:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px var(--black-a30);
+    }
+}
+
+.skill-category h4 {
+    color: var(--accent-1);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.skill-list {
+    list-style: none;
+    padding: 0;
+}
+
+.skill-list li {
+    color: var(--primary-text);
+    margin-bottom: 0.5rem;
+    padding-left: 1rem;
+    position: relative;
+}
+
+.skill-list li::before {
+    content: '•';
+    color: var(--accent-1);
+    position: absolute;
+    left: 0;
+}
+
+.project-details {
+    background: var(--card-bg);
+    border: 1px solid var(--accent-1);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--accent-a30);
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.detail-label {
+    color: var(--accent-1);
+    font-weight: bold;
+}
+
+.detail-value {
+    color: var(--primary-text);
+}
+
+.achievements {
+    background: var(--card-bg);
+    border: 1px solid var(--accent-1);
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.achievement-item {
+    color: var(--primary-text);
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.achievement-item::before {
+    content: '🏆';
+    position: absolute;
+    left: 0;
+}
+
+@media (max-width: 768px) {
+    .modal-header {
+        padding: 1.5rem 1.5rem 1rem;
+    }
+
+    .modal-body {
+        padding: 1.5rem;
+    }
+
+    .modal-title {
+        font-size: 1.5rem;
+        /* keeps the centred title clear of the close button */
+        padding: 0 2.25rem;
+    }
+
+    .project-images {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+            .skills-section {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Image Viewer Styles */
+    .image-viewer-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--black-a90);
+        backdrop-filter: blur(10px);
+        z-index: 3000;
+        display: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .image-viewer-overlay.show {
+        display: flex;
+        opacity: 1;
+    }
+
+    .image-viewer-content {
+        position: relative;
+        max-width: 90%;
+        max-height: 90%;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .image-viewer-content img {
+        max-width: 100%;
+        max-height: 80vh;
+        /* leaves room for the controls on short screens */
+        max-height: min(80vh, 100svh - 10rem);
+        object-fit: contain;
+        border-radius: 10px;
+        box-shadow: 0 20px 40px var(--black-a50);
+    }
+
+    .image-viewer-close {
+        position: absolute;
+        top: -50px;
+        right: 0;
+        background: var(--accent-1);
+        color: var(--on-accent);
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    }
+
+    @media (hover: hover) {
+        .image-viewer-close:hover {
+            background: var(--primary-text);
+            color: var(--primary-bg);
+            transform: scale(1.1);
+        }
+    }
+
+    .image-viewer-controls {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .viewer-btn {
+        background: var(--accent-1);
+        color: var(--on-accent);
+        border: none;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    @media (hover: hover) {
+        .viewer-btn:hover {
+            background: var(--primary-text);
+            transform: scale(1.1);
+        }
+    }
+
+    .image-counter {
+        color: var(--primary-text);
+        font-size: 1.1rem;
+        font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+        /* the close button moves inside the frame so it can never sit off-screen */
+        .image-viewer-close {
+            top: 0.5rem;
+            right: 0.5rem;
+            z-index: 2;
+        }
+
+        .image-viewer-content img {
+            max-height: 70vh;
+            max-height: min(70vh, 100svh - 9rem);
+        }
+
+        .image-viewer-controls {
+            gap: 1rem;
+        }
+
+        .viewer-btn {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+        }
+    }
+    .dot-skill-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .dot-skill-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        font-family: var(--font-body);
+      }
+
+      .skill-name {
+        flex: 1;
+      }
+
+      .dots {
+        display: flex;
+        gap: 6px;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: var(--c-243c4c);
+      }
+
+      .dot.filled {
+        background-color: var(--primary-text); /* blue filled dots */
+      }
+
+@keyframes cardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes heroFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Loading screen (squares loader from Uiverse.io by JkHuger) */
+body.loading {
+    overflow: hidden;
+}
+
+body.loading .hero * {
+    animation-play-state: paused;
+}
+
+.loader-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: var(--primary-bg);
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes loader_5191 {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.loader .square {
+    background: var(--accent-2);
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -5px;
+    margin-left: -5px;
+}
+
+.loader #sq1 { margin-top: -25px; margin-left: -25px; animation: loader_5191 675ms ease-in-out 0s infinite alternate; }
+.loader #sq2 { margin-top: -25px; animation: loader_5191 675ms ease-in-out 75ms infinite alternate; }
+.loader #sq3 { margin-top: -25px; margin-left: 15px; animation: loader_5191 675ms ease-in-out 150ms infinite; }
+.loader #sq4 { margin-left: -25px; animation: loader_5191 675ms ease-in-out 225ms infinite; }
+.loader #sq5 { animation: loader_5191 675ms ease-in-out 300ms infinite; }
+.loader #sq6 { margin-left: 15px; animation: loader_5191 675ms ease-in-out 375ms infinite; }
+.loader #sq7 { margin-top: 15px; margin-left: -25px; animation: loader_5191 675ms ease-in-out 450ms infinite; }
+.loader #sq8 { margin-top: 15px; animation: loader_5191 675ms ease-in-out 525ms infinite; }
+.loader #sq9 { margin-top: 15px; margin-left: 15px; animation: loader_5191 675ms ease-in-out 600ms infinite; }
+
+/* Awards: each one inside a laurel wreath, after 21st.dev's Award by designali-in.
+   All the details sit inside the wreath; a long one makes its wreath grow taller. */
+.awards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2.5rem 2rem;
+    list-style: none;
+}
+
+.award {
+    --logo-size: 80px;
+    --award-text: 1rem;
+    flex: 1 1 27rem;
+    max-width: 35rem;
+    min-width: 0;
+    text-align: center;
+}
+
+.award-wreath {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    aspect-ratio: 892.77 / 688.08;
+    container-type: inline-size;
+}
+
+.award-laurel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: var(--accent-2);
+}
+
+.award-core {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 2cqi 20.5cqi 9cqi;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+}
+
+/* every award logo is the same white circle */
+.award .resume-logo {
+    padding: 3px;
+    background: var(--c-fff);
+}
+
+.award-place {
+    padding: 0.1rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--on-gold);
+    background: linear-gradient(90deg, var(--gold-1), var(--gold-2));
+}
+
+.award-third .award-place {
+    color: var(--on-bronze);
+    background: linear-gradient(90deg, var(--bronze-1), var(--bronze-2));
+}
+
+/* One size for all the words in every award; bold and colour set them apart */
+.award h4,
+.award-detail,
+.award .resume-org,
+.award-date {
+    margin: 0;
+    font-size: var(--award-text);
+    line-height: 1.4;
+}
+
+.award h4 {
+    font-weight: 700;
+    color: var(--primary-text);
+}
+
+.award-detail {
+    color: var(--muted);
+}
+
+.award-line {
+    width: 55%;
+    height: 1px;
+    background: var(--accent-a50);
+}
+
+.award-date {
+    font-weight: 700;
+    color: var(--primary-text);
+}
+
+/* On a phone the wreaths use a little of the card's padding, to give the words more room */
+@media (max-width: 600px) {
+    .awards {
+        margin-inline: -0.75rem;
+        gap: 2rem 0;
+    }
+
+    .award {
+        --logo-size: 68px;
+        --award-text: 0.875rem;
+    }
+}
+
+/* About section: resume layout */
+:root {
+    --resume-card-bg: rgba(0, 0, 0, 0.20);
+    --resume-card-blur: 2px;
+}
+
+.resume-card {
+    background: var(--resume-card-bg);
+    -webkit-backdrop-filter: blur(var(--resume-card-blur));
+    backdrop-filter: blur(var(--resume-card-blur));
+    border: 1px solid var(--accent-a18);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px var(--black-a50);
+    padding: clamp(1.25rem, 5vw, 2.5rem);
+    margin-bottom: 2.5rem;
+}
+
+.resume-card:last-child {
+    margin-bottom: 0;
+}
+
+.resume-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 1.2rem;
+    margin: -1.5rem 0 3.5rem;
+}
+
+.resume-heading {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-text);
+    margin-bottom: 2rem;
+}
+
+.resume-entry {
+    margin-bottom: 2.2rem;
+    /* logo badge size and its gap to the title; the description indent below reuses them */
+    --logo-size: 64px;
+    --logo-gap: 1.1rem;
+}
+
+.resume-entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2rem;
+}
+
+.resume-entry-main h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-text);
+}
+
+/* Organisation logo beside the entry title. The circle crop trims square or
+   grey logo backgrounds so every logo reads the same size. */
+.resume-entry-main.has-logo {
+    display: flex;
+    /* top-aligned so the logo always sits beside the title, even when the title wraps to two lines */
+    align-items: flex-start;
+    gap: var(--logo-gap);
+}
+
+/* Description lines up with the title text, not with the logo */
+.resume-entry:has(.has-logo) .resume-desc {
+    margin-left: calc(var(--logo-size) + var(--logo-gap));
+}
+
+/* Keep the date level with the title (a flex row would otherwise baseline it to the logo's bottom edge) */
+.resume-entry-head:has(.has-logo) {
+    align-items: flex-start;
+}
+
+.resume-entry-head:has(.has-logo) .resume-date {
+    padding-top: 0.15rem;
+}
+
+.resume-logo {
+    width: var(--logo-size);
+    height: var(--logo-size);
+    flex: 0 0 var(--logo-size);
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--accent-a18);
+}
+
+/* Wide or transparent logos: show the whole logo inside the circle instead of cropping it */
+.resume-logo-contain {
+    object-fit: contain;
+    padding: 6px;
+    background: var(--c-fff);
+    box-sizing: border-box;
+}
+
+.resume-org {
+    display: block;
+    color: var(--accent-1);
+    font-size: 1.1125rem;
+    margin-top: 0.2rem;
+}
+
+.resume-date {
+    flex-shrink: 0;
+    white-space: nowrap;
+    color: var(--accent-2);
+    font-size: 1.0625rem;
+    text-align: right;
+}
+
+.resume-desc {
+    color: var(--muted);
+    font-size: 1.1125rem;
+    line-height: 1.7;
+    margin-top: 0.7rem;
+}
+
+.resume-divider {
+    border: none;
+    border-top: 1px solid var(--accent-1);
+    opacity: 0.5;
+    margin: 3.5rem 0;
+}
+
+.resume-skill-row {
+    margin-bottom: 2rem;
+}
+
+.resume-skill-row h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-text);
+    margin-bottom: 0.8rem;
+}
+
+.resume-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0;
+}
+
+.resume-list li {
+    color: var(--muted);
+    font-size: 1.1125rem;
+}
+
+.resume-list li:not(:last-child)::after {
+    content: '\00b7';
+    margin: 0 0.7rem;
+    color: var(--accent-1);
+}
+
+.resume .dot-skill-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+.resume .dot-skill-list li {
+    color: var(--muted);
+    font-size: 1.1125rem;
+}
+
+.resume-cert {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.resume-languages {
+    margin-top: 3rem;
+    margin-bottom: 0;
+}
+
+.resume-cert h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-text);
+}
+
+@media (max-width: 768px) {
+    .resume-entry-head {
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .resume-date {
+        text-align: left;
+        white-space: normal;
+    }
+
+    .resume-entry {
+        --logo-size: 48px;
+        --logo-gap: 0.9rem;
+    }
+
+    /* the date drops under the title on phones: start it where the title starts */
+    .resume-entry-head:has(.has-logo) .resume-date {
+        padding-left: calc(var(--logo-size) + var(--logo-gap));
+    }
+
+    /* full-width description on phones: an indent would squeeze the text */
+    .resume-entry:has(.has-logo) .resume-desc {
+        margin-left: 0;
+    }
+
+    .resume .dot-skill-list {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-heading {
+        font-size: 1.7rem;
+    }
+}
+
+.resume-location {
+    display: block;
+    color: var(--muted);
+    font-size: 1.0625rem;
+    margin-top: 0.1rem;
+}
+
+/* Projects section and project pop-ups keep the original 16px base text size */
+.projects,
+.modal-overlay,
+.image-viewer-overlay {
+    font-size: 1rem;
+}
+
+/* About me section */
+.about-me {
+    padding: 5rem 0;
+    background: transparent;
+}
+
+.aboutme-subtitle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    margin: -1.5rem auto 3rem;
+    color: var(--accent-1);
+    font-family: var(--font-quote);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.6rem;
+    line-height: 1.4;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-align: center;
+}
+
+.aboutme-subtitle br {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .aboutme-subtitle {
+        font-size: 1.3rem;
+    }
+}
+
+.subtitle-line {
+    display: block;
+    padding-left: 0.04em;
+}
+
+.aboutme-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.aboutme-row:last-child {
+    margin-bottom: 0;
+}
+
+.aboutme-row.reverse .aboutme-text {
+    order: 2;
+}
+
+.aboutme-row.reverse .aboutme-images {
+    order: 1;
+}
+
+.aboutme-text p {
+    color: var(--primary-text);
+    font-size: 1.125rem;
+    line-height: 1.85;
+    text-align: justify;
+    hyphens: auto;
+}
+
+.aboutme-images {
+    min-width: 0;
+}
+
+/* Images are shown whole (no cropping) */
+.aboutme-images img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+
+@media (max-width: 768px) {
+    .aboutme-row {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .aboutme-row.reverse .aboutme-text,
+    .aboutme-row.reverse .aboutme-images {
+        order: initial;
+    }
+}
+
+.aboutme-images > img {
+    border: none;
+    box-shadow: none;
+}
+
+/* About me: photos are not clickable */
+.aboutme-images img {
+    user-select: none;
+    -webkit-user-drag: none;
+    cursor: default;
+}
+
+/* Two photos shown together, placed apart like an abstract collage (no cropping) */
+.collage {
+    position: relative;
+    aspect-ratio: 1 / 1.1;
+}
+
+.collage img {
+    position: absolute;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px var(--black-a60);
+}
+
+.collage.a img:first-child {
+    top: 0;
+    left: 0;
+    max-width: 58%;
+    max-height: 75%;
+    transform: rotate(-3deg);
+    z-index: 1;
+}
+
+.collage.a img:last-child {
+    bottom: 0;
+    right: 0;
+    max-width: 67%;
+    max-height: 75%;
+    transform: rotate(3deg);
+    z-index: 2;
+}
+
+.collage.b img:first-child {
+    top: 0;
+    right: 0;
+    max-width: 65%;
+    max-height: 75%;
+    transform: rotate(3deg);
+    z-index: 1;
+}
+
+.collage.b img:last-child {
+    bottom: 0;
+    left: 0;
+    max-width: 60%;
+    max-height: 75%;
+    transform: rotate(-3deg);
+    z-index: 2;
+}
+
+/* Collage rows: wider image column so the photos are about 30% bigger */
+.aboutme-row.wide {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+
+.aboutme-row.wide.reverse {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+}
+
+/* Hover animation (adapted from Uiverse.io by Kabak): glow fades in over 500ms */
+.aboutme-images img {
+    transition: box-shadow 500ms;
+}
+
+@media (hover: hover) {
+    .aboutme-images > img:hover,
+    .collage img:hover,
+    .collage:hover img {
+        box-shadow: 1px 1px 13px var(--c-20232e), -1px -1px 13px var(--c-545b78);
+        transition: box-shadow 500ms;
+    }
+}
+
+.aboutme-images > img:active,
+.collage img:active,
+.collage:active img {
+    box-shadow: 1px 1px 13px var(--c-20232e), -1px -1px 33px var(--c-545b78);
+    transition: box-shadow 100ms;
+}
+
+@media (max-width: 768px) {
+    .aboutme-row.wide,
+    .aboutme-row.wide.reverse {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Single photos: the box fits the picture (no dark side stripes, hover glow follows the photo) */
+.aboutme-images > img {
+    width: auto;
+    max-width: 100%;
+}
+
+/* Second collage sits higher, closer to its passage */
+.collage.b {
+    aspect-ratio: 1 / 0.9;
+}
+
+/* Collage a: a little more room before its passage, and it rises into the free space under passage 1 */
+@media (min-width: 769px) {
+    .aboutme-row.wide.reverse {
+        column-gap: 2rem;
+    }
+
+    .aboutme-row.wide.reverse .aboutme-images {
+        /* a smaller lift on tablets, where the shorter column would meet the text */
+        margin-top: -3rem;
+        position: relative;
+        z-index: 2;
+    }
+}
+
+@media (min-width: 1100px) {
+    .aboutme-row.wide.reverse .aboutme-images {
+        margin-top: -7rem;
+    }
+}
+
+.subtitle-flag {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.subtitle-flag-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 1100px) {
+    .subtitle-line {
+        white-space: nowrap;
+    }
+}
+
+/* Last row: image 6 sits next to its passage */
+@media (min-width: 769px) {
+    .aboutme-row.reverse:not(.wide) .aboutme-images {
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 24px;
+    }
+}
+
+/* Gap between the third text/image row and image 6 */
+.aboutme-row.wide:not(.reverse) {
+    margin-bottom: 1.45rem;
+}
+
+/* Phones draw a blue box over whatever is tapped. Pressed buttons shrink a little instead. */
+html {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* A bigger area to tap than the X that is drawn */
+.close-btn::after,
+.image-viewer-close::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+}
+
+/* Form controls and buttons use the site font too */
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+/* Technical Skills: centred rows of 2-3 skills */
+.resume-list.centered {
+    justify-content: center;
+}
+
+.resume-list.centered + .resume-list.centered {
+    margin-top: 0.4rem;
+}
+
+/* Technical and Soft skills: two columns (left and right), listed top to bottom */
+.resume-list.two-col {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 4vw, 3rem);
+    row-gap: 0.5rem;
+}
+
+.resume-list.two-col.rows-5 { grid-template-rows: repeat(5, auto); }
+.resume-list.two-col.rows-4 { grid-template-rows: repeat(4, auto); }
+
+.resume-list.two-col li::after {
+    content: none;
+}
+
+.resume-list.two-col li::before {
+    content: '\00b7';
+    margin-right: 0.7rem;
+    color: var(--accent-1);
+}
+
+@media (max-width: 768px) {
+    .resume-list.two-col {
+        grid-auto-flow: row;
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+    }
+}
+
+/* Technical and Soft skills: the two columns sit in the middle of the card */
+.resume-list.two-col {
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    justify-content: center;
+}
+
+.resume-skill-row:has(.two-col) h4,
+.resume-skill-row:has(.centered) h4 {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .resume-list.two-col {
+        grid-template-columns: minmax(0, max-content);
+    }
+}
+
+/* Software Skills: heading and list centred like the other skill rows */
+.resume-skill-row:has(.dot-skill-list) h4 {
+    text-align: center;
+}
+
+.resume .dot-skill-list {
+    grid-template-columns: repeat(2, minmax(0, 20rem));
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .resume .dot-skill-list {
+        grid-template-columns: minmax(0, 20rem);
+    }
+
+    /* match the row spacing of the Technical and Soft lists on phones */
+    .resume .dot-skill-list li {
+        margin-bottom: 8px;
+    }
+}
+
+/* small phones: keep every Technical and Soft item on one line so rows stay evenly spaced */
+@media (max-width: 375px) {
+    .resume-list.two-col li,
+    .resume .dot-skill-list li {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 340px) {
+    .resume-list.two-col li,
+    .resume .dot-skill-list li {
+        font-size: 0.9rem;
+    }
+}
+
+/* CSWP certificate: opens the verification link, with the Uiverse (TimTrayler) button effect */
+.cert-link {
+    --hover-shadows: 16px 16px 33px var(--c-121212), -16px -16px 33px var(--c-303030);
+    --accent: var(--accent-1);
+    display: block;
+    width: fit-content;
+    margin: 1.5rem auto 0;
+    padding: 1em 2em;
+    border-radius: 1.1em;
+    background-color: var(--c-212121);
+    box-shadow: 13px 13px 10px var(--c-1c1c1c), -13px -13px 10px var(--c-262626);
+    cursor: pointer;
+    transition: box-shadow ease-in-out 0.3s, background-color ease-in-out 0.1s, transform ease-in-out 0.1s;
+}
+
+.cert-link .skill-block-img {
+    margin: 0 auto;
+}
+
+@media (hover: hover) {
+    .cert-link:hover {
+        box-shadow: var(--hover-shadows);
+    }
+}
+
+.cert-link:active {
+    box-shadow: var(--hover-shadows), var(--accent) 0px 0px 30px 5px;
+    background-color: var(--accent);
+    transform: scale(0.95);
+}
+
+/* CSWP badge: no grey tile, the effect follows the badge itself */
+.cert-link {
+    background-color: transparent;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+.cert-link .skill-block-img {
+    transition: filter ease-in-out 0.3s, transform ease-in-out 0.1s;
+}
+
+@media (hover: hover) {
+    .cert-link:hover {
+        box-shadow: none;
+    }
+}
+
+@media (hover: hover) {
+    .cert-link:hover .skill-block-img {
+        filter: drop-shadow(10px 10px 16px var(--c-121212)) drop-shadow(-8px -8px 16px var(--c-303030));
+    }
+}
+
+.cert-link:active {
+    background-color: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+.cert-link:active .skill-block-img {
+    transform: scale(0.95);
+    filter: drop-shadow(0 0 18px var(--accent-1));
+}
+
+/* CSWP credential ID under the badge (linked like the footer credit) */
+.resume-cert .skill-block-img {
+    margin-bottom: 1rem;
+}
+
+.cert-id {
+    color: var(--muted);
+    font-size: clamp(0.9rem, 0.5rem + 1vw, 1.1125rem);
+    text-align: center;
+}
+
+/* Credential ID button: outlined pill, text slides to "Open cv.virtualtester.com" on hover (adapted from Uiverse.io by Sergestra) */
+.resume-cert .skill-block-img {
+    margin-bottom: 2.5rem;
+}
+
+.cert-id .footer-link {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    height: 48px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 50px;
+    transition: 0.6s cubic-bezier(.16, 1, .3, 1);
+}
+
+@media (hover: hover) {
+    .cert-id .footer-link:hover {
+        color: var(--primary-text);
+        transform: translateY(-4px) scale(1.1);
+        text-decoration: none;
+    }
+}
+
+.cert-id .footer-link:active {
+    transform: scale(0.95);
+}
+
+.cert-id .swap {
+    display: block;
+    flex: 0 0 48px;
+    width: 100%;
+    height: 48px;
+    transform: translateY(0);
+    transition: 0.6s cubic-bezier(.16, 1, .3, 1);
+}
+
+.cert-id .swap > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 clamp(1rem, 4vw, 2rem);
+    border-radius: 50px;
+    box-shadow: inset 0 0 0 2px var(--accent-1);
+    white-space: nowrap;
+    font-weight: 700;
+    color: var(--primary-text);
+}
+
+.cert-id .swap:nth-child(1) {
+    background-color: transparent;
+}
+
+.cert-id .swap:nth-child(2) {
+    background-color: var(--accent-1);
+}
+
+.cert-id .swap:nth-child(1) > span {
+    color: var(--accent-1);
+}
+
+.cert-id .swap:nth-child(2) > span {
+    color: var(--on-accent);
+}
+
+@media (hover: hover) {
+    .cert-id .footer-link:hover .swap {
+        transform: translateY(-48px);
+    }
+}
+
+/* Experience, Volunteer, Education and Skills headings centred like the other section titles */
+.resume-heading {
+    text-align: center;
+}
+
+/* Credential ID button: outline drawn on each row (no border on the link) so no extra line shows at the bottom */
+.cert-id .footer-link {
+    border: none;
+    height: 48px;
+    text-decoration: none;
+}
+
+.cert-id .swap {
+    flex: 0 0 48px;
+    height: 48px;
+}
+
+.cert-id .swap > span {
+    box-sizing: border-box;
+    padding: 0 clamp(1rem, 4vw, 2rem);
+    height: 48px;
+    border-radius: 50px;
+    box-shadow: inset 0 0 0 2px var(--accent-1);
+}
+
+@media (hover: hover) {
+    .cert-id .footer-link:hover .swap {
+        transform: translateY(-48px);
+    }
+}
+
+/* ==========================================================================
+   Responsive refinements
+   The design itself is unchanged; these rules hold it together from 320px up,
+   on short and landscape screens, and on notched devices.
+   ========================================================================== */
+
+/* Modals follow the small viewport, so their body is never cut off on phones */
+@supports (height: 100svh) {
+    .modal-content {
+        max-height: calc(100svh - 2 * var(--modal-pad));
+    }
+}
+
+/* Pagination controls keep their looks but gain 44px+ hit areas */
+.pagination-arrow,
+.pagination-dot {
+    position: relative;
+}
+
+.pagination-arrow::before,
+.pagination-dot::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+}
+
+.pagination-dot::before {
+    inset: -15px;
+}
+
+/* A phone in landscape has room for the two-column hero again, so use it */
+@media (max-width: 900px) and (max-height: 520px) and (orientation: landscape) {
+    .hero-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 2rem;
+        text-align: left;
+    }
+
+    .hero-content {
+        text-align: left;
+    }
+
+    /* the name has to hold one line inside half the width */
+    .hero-title {
+        font-size: clamp(1.4rem, 4.6vw, 2rem);
+    }
+
+    .hero-photo {
+        width: min(260px, 38vw);
+    }
+
+    .hero-buttons {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+}
+
+/* The certificate badge keeps its 300px cap on phones (after the base rule, so it wins) */
+@media (max-width: 480px) {
+    .skill-block-img {
+        max-width: min(300px, 100%);
+        max-height: 300px;
+    }
+}
+
+/* Section rhythm scales down instead of holding desktop padding on a phone */
+@media (max-width: 768px) {
+    .about {
+        padding: 4rem 0;
+    }
+
+    .about-me,
+    .projects {
+        padding: 3.5rem 0;
+    }
+
+    .section-title {
+        margin-bottom: 2.5rem;
+    }
+}
+
+/* Without JavaScript (disabled, or script.js failed to load) nothing may stay hidden */
+.no-js .loader-overlay,
+.no-js .project-pagination,
+.no-js .project-filters {
+    display: none;
+}
+
+.no-js body.loading {
+    overflow: auto;
+}
+
+.no-js body.loading .hero * {
+    animation-play-state: running;
+}
+
+.no-js .project-card,
+.no-js .fade-in,
+.no-js .slide-in-left,
+.no-js .slide-in-right {
+    opacity: 1;
+    transform: none;
+}
+
+.no-js .project-section-header {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    margin: 2rem 0 1.5rem !important;
+}
+
+/* Keyboard focus: shown instantly, only for keyboard users */
+:focus-visible {
+    outline: 2px solid var(--primary-text);
+    outline-offset: 3px;
+}
+
+.project-card[data-project]:focus-visible::after {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+        scroll-behavior: auto !important;
+    }
+
+    .loader .square {
+        animation: none !important;
+    }
+}
+
+/* Phones only (portrait and landscape): smaller text. Tablet and desktop are unchanged. */
+@media (max-width: 600px), (max-width: 950px) and (max-height: 500px) {
+    body { font-size: 0.9375rem; }
+
+    .hero-subtitle { font-size: 1.0625rem; }
+    .section-title { font-size: 1.7rem; }
+    .aboutme-subtitle { font-size: 1.125rem; }
+    .aboutme-text p { font-size: 0.97rem; }
+
+    .resume-heading { font-size: 1.375rem; }
+    .resume-entry-main h4,
+    .resume-skill-row h4,
+    .resume-cert h4 { font-size: 1.0625rem; }
+    .resume-desc,
+    .resume-org,
+    .resume-list li,
+    .resume-list.two-col li,
+    .resume .dot-skill-list li { font-size: 0.9375rem; }
+    .resume-date,
+    .resume-location { font-size: 0.875rem; }
+
+    .btn,
+    .filter-btn { font-size: 0.9375rem; }
+
+    .project-content h3 { font-size: 1.0625rem; }
+    .project-content p { font-size: 0.9375rem; }
+    .tool { font-size: 0.875rem; }
+
+    .modal-title { font-size: 1.25rem; }
+    .section-heading { font-size: 1.1875rem; }
+    .project-description { font-size: 0.9375rem; }
+}
+
+/* The name is smaller in portrait; landscape already has its own size */
+@media (max-width: 600px) {
+    .hero-title { font-size: 1.75rem; }
+}
+
+@media (max-width: 340px) {
+    .resume-list.two-col li,
+    .resume .dot-skill-list li { font-size: 0.875rem; }
+}
+
+/* every contact icon sits in the same square, so the gaps and centres match */
+.contact-link {
+    display: flex;
+}
+
+.contact-link .icon {
+    width: 1em;
+    height: 1em;
+}
+
+/* four contact icons stay on one line on a small phone */
+@media (max-width: 420px) {
+    .contact-icons {
+        gap: 2rem;
+    }
+}
+
+/* Buttons give a little when pressed */
+@media (prefers-reduced-motion: no-preference) {
+    .btn:active,
+    .filter-btn:active,
+    .close-btn:active,
+    .image-viewer-close:active,
+    .pagination-arrow:active,
+    .pagination-dot:active,
+    .back-to-top:active {
+        scale: 0.96;
+    }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .hamburger,
+    .nav-container .nav-menu,
+    .nav-container .nav-menu > *,
+    .menu-icon line {
+        transition: none;
+        filter: none;
+    }
+}
+
+/* The width and height on each picture only reserve its shape; any style rule still wins */
+:where(img[width][height]) {
+    height: auto;
+}
+
+/* Phones: the top photo is there as soon as the loading screen lifts, not faded in after it */
+@media (max-width: 768px) {
+    .hero-photo {
+        animation: none;
+    }
+}
